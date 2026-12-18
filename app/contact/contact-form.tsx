@@ -1,0 +1,198 @@
+'use client';
+
+import Link from 'next/link';
+import { useState, useTransition } from 'react';
+import { Icon } from '@/components/icon';
+import {
+  type ContactErrors,
+  type ContactField,
+  type ContactValues,
+  EMPTY_CONTACT,
+  ROLES,
+  TOPICS,
+  validateContact,
+} from '@/lib/contact';
+import { submitContact } from './actions';
+
+const ALL_TOUCHED = Object.fromEntries(Object.keys(EMPTY_CONTACT).map((k) => [k, true])) as Record<ContactField, boolean>;
+
+function FieldError({ message }: { message?: string }) {
+  return message ? <p className="mt-1.5 text-[13px] text-danger">{message}</p> : null;
+}
+
+export function ContactForm() {
+  const [values, setValues] = useState<ContactValues>(EMPTY_CONTACT);
+  const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
+  const [serverErrors, setServerErrors] = useState<ContactErrors>({});
+  /** First name of the sender once the message is accepted. */
+  const [sent, setSent] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  const clientErrors = validateContact(values);
+  /** Like the Angular form: a field shows its error once touched; server messages win. */
+  const errorFor = (f: ContactField) => serverErrors[f] ?? (touched[f] ? clientErrors[f] : undefined);
+
+  const set = (f: ContactField) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const value = e.target.value;
+    setValues((v) => ({ ...v, [f]: value }));
+    setServerErrors((errors) => {
+      if (!(f in errors)) return errors;
+      const rest = { ...errors };
+      delete rest[f];
+      return rest;
+    });
+  };
+  const touch = (f: ContactField) => () => setTouched((t) => ({ ...t, [f]: true }));
+
+  /** Props shared by every text control, with the error wired to aria-invalid / aria-describedby. */
+  const field = (f: ContactField, id: string) => {
+    const error = errorFor(f);
+    return {
+      id,
+      name: f,
+      value: values[f],
+      onChange: set(f),
+      onBlur: touch(f),
+      'aria-invalid': error ? true : undefined,
+      'aria-describedby': error ? `${id}-error` : undefined,
+    };
+  };
+  const errorEl = (f: ContactField, id: string) => {
+    const error = errorFor(f);
+    return error ? (
+      <div id={`${id}-error`}>
+        <FieldError message={error} />
+      </div>
+    ) : null;
+  };
+
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (Object.keys(clientErrors).length > 0) {
+      setTouched(ALL_TOUCHED);
+      return;
+    }
+    startTransition(async () => {
+      const result = await submitContact(values);
+      if (result.ok) setSent(result.firstName);
+      else {
+        setServerErrors(result.errors);
+        setTouched(ALL_TOUCHED);
+      }
+    });
+  }
+
+  function reset() {
+    setValues(EMPTY_CONTACT);
+    setTouched({});
+    setServerErrors({});
+    setSent(null);
+  }
+
+  if (sent !== null) {
+    return (
+      <div role="status" className="flex flex-col items-start gap-4 py-6">
+        <span className="inline-flex size-14 items-center justify-center rounded-full bg-primary-soft text-primary">
+          <Icon name="check" size={28} stroke={2.4} />
+        </span>
+        <h2 className="font-display text-2xl font-semibold text-navy">Thanks, {sent}!</h2>
+        <p className="text-slate-600">We’ve got your message and will get back to you soon.</p>
+        <div className="mt-2 flex flex-wrap gap-3">
+          <Link href="/" className="btn-pill bg-navy text-white hover:bg-navy-deep">
+            Back to home
+          </Link>
+          <button type="button" className="btn-pill border border-slate-300 text-navy hover:border-navy" onClick={reset}>
+            Send another message
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
+      <div className="sm:col-span-2">
+        <h2 className="mb-1 font-display text-2xl font-semibold text-navy">Send us a message</h2>
+        <p className="text-[15px] text-slate-600">All fields are required.</p>
+      </div>
+      <div>
+        <label htmlFor="c-name" className="label">
+          Full name
+        </label>
+        <input {...field('name', 'c-name')} autoComplete="name" className="input h-11 text-[15px]" />
+        {errorEl('name', 'c-name')}
+      </div>
+      <div>
+        <label htmlFor="c-org" className="label">
+          Hospital / clinic name
+        </label>
+        <input {...field('organisation', 'c-org')} autoComplete="organization" className="input h-11 text-[15px]" />
+        {errorEl('organisation', 'c-org')}
+      </div>
+      <div>
+        <label htmlFor="c-email" className="label">
+          Email
+        </label>
+        <input {...field('email', 'c-email')} type="email" autoComplete="email" className="input h-11 text-[15px]" />
+        {errorEl('email', 'c-email')}
+      </div>
+      <div>
+        <label htmlFor="c-phone" className="label">
+          Mobile number
+        </label>
+        <input {...field('phone', 'c-phone')} type="tel" autoComplete="tel" placeholder="98765 43210" className="input h-11 text-[15px]" />
+        {errorEl('phone', 'c-phone')}
+      </div>
+      <fieldset className="sm:col-span-2">
+        <legend className="label">I am a</legend>
+        <div className="flex flex-wrap gap-2">
+          {ROLES.map((r) => (
+            <label
+              key={r}
+              className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium text-navy transition-colors ${
+                values.role === r ? 'border-primary bg-primary-soft' : 'border-slate-300 hover:border-navy'
+              }`}
+            >
+              <input type="radio" name="role" value={r} checked={values.role === r} onChange={set('role')} className="accent-primary" />
+              {r}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="sm:col-span-2">
+        <label htmlFor="c-topic" className="label">
+          I’m interested in
+        </label>
+        <select id="c-topic" name="topic" value={values.topic} onChange={set('topic')} className="input h-11 text-[15px]">
+          {TOPICS.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="sm:col-span-2">
+        <label htmlFor="c-message" className="label">
+          Message
+        </label>
+        <textarea {...field('message', 'c-message')} rows={5} className="input h-auto resize-y py-2.5 text-[15px]" />
+        {errorEl('message', 'c-message')}
+      </div>
+      <p className="text-[13px] text-muted sm:col-span-2">
+        By sending this form you agree to our{' '}
+        <Link href="/privacy" className="font-semibold text-primary hover:text-primary-hover">
+          Privacy policy
+        </Link>
+        .
+      </p>
+      <button
+        type="submit"
+        disabled={pending}
+        aria-busy={pending || undefined}
+        className="btn-pill h-[52px] bg-primary text-base text-white hover:bg-primary-hover disabled:opacity-70 sm:col-span-2"
+      >
+        Send message <Icon name="arrowRight" />
+      </button>
+    </form>
+  );
+}
