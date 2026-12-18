@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Icon } from '@/components/icon';
-import { HeroRibbon } from '@/components/site/hero-ribbon';
+import { SuccessLottie } from '@/components/lottie/success-lottie';
 import { SectionHeading } from '@/components/site/section-heading';
 import { pageMetadata } from '@/lib/metadata';
 import {
@@ -19,6 +19,7 @@ import {
   SECURITY,
   STAFF,
 } from './content';
+import { Hero3D } from './hero-3d';
 import { HeroDemo } from './hero-demo';
 import { LandingMotion } from './landing-motion';
 import './landing.css';
@@ -30,7 +31,7 @@ export default function LandingPage() {
     <LandingMotion>
       {/* Hero */}
       <section className="relative overflow-hidden bg-bg bg-dots" data-loop>
-        <HeroRibbon animated />
+        <Hero3D />
         <div className="relative mx-auto grid max-w-[1200px] items-center gap-14 border-x border-dashed border-border/80 px-6 pt-16 pb-24 md:pt-20 md:pb-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div>
             <Link href="/contact" data-reveal="0"
@@ -100,11 +101,14 @@ export default function LandingPage() {
       {/* Patient journey */}
       <section id="journey" className="scroll-mt-20 bg-white" data-loop>
         <div className="mx-auto max-w-[1200px] border-x border-dashed border-border/80 px-6 py-24 md:py-[120px]">
+          {/* On wide screens GSAP pins this block and scroll drives the visit (see landing-motion.tsx). */}
+          <div data-journey-pin className="bg-white">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <SectionHeading data-reveal="0" className="max-w-[760px]" eyebrow="How it works" title="Follow one patient through the clinic."
               lead="Their details travel with them — nobody asks twice." />
             <span data-reveal="1" className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-2 text-[13px] font-semibold text-primary-ink">
-              <span className="size-2 animate-live-pulse rounded-full bg-brand-light"></span>Plays on a loop · 16 s
+              <span className="size-2 animate-live-pulse rounded-full bg-brand-light"></span>
+              <span data-journey-badge>Plays on a loop · 16 s</span>
             </span>
           </div>
 
@@ -262,6 +266,7 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </section>
 
@@ -545,7 +550,7 @@ export default function LandingPage() {
             <path className="draw-on stroke-sun [animation-delay:0.35s]" d="M60 300 C200 430 430 380 560 230" fill="none" strokeWidth="14" strokeLinecap="round" />
           </svg>
           <div className="absolute top-14 right-[120px] hidden animate-float items-center gap-2.5 rounded-[14px] bg-white px-4 py-3 text-[13px] shadow-[0_20px_40px_-14px_rgba(0,0,0,0.4)] lg:flex" aria-hidden="true">
-            <span className="inline-flex size-7 items-center justify-center rounded-lg bg-primary-soft text-primary"><Icon name="appointments" size={16} /></span>
+            <SuccessLottie size={36} loop />
             <strong className="text-navy">Demo booked · Tue 11:00</strong>
           </div>
           <div className="relative max-w-[620px]">

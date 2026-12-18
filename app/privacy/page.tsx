@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { Icon, type IconName } from '@/components/icon';
+import { HeroIllustration, hasIllustration } from '@/components/site/hero-illustration';
 import { PRIVACY_EFFECTIVE, PRIVACY_SECTIONS, PRIVACY_UPDATED, type PolicyBlock } from '@/lib/content/privacy';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -48,9 +49,14 @@ export default function PrivacyPage() {
   return (
     <>
       <section className="bg-grid-dark">
-        <div className="mx-auto max-w-[960px] px-6 pt-20 pb-[120px] md:pt-24">
+        <div className="relative mx-auto max-w-[960px] px-6 pt-20 pb-[120px] md:pt-24">
+          {hasIllustration('secure-server') && (
+            <div className="absolute top-24 right-6 hidden w-[250px] rotate-2 rounded-[28px] bg-white p-6 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.5)] xl:block">
+              <HeroIllustration name="secure-server" className="w-full" />
+            </div>
+          )}
           <p className="eyebrow text-mint-on-dark!">Legal</p>
-          <h1 className="mb-5 font-display text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-white md:text-[54px]">
+          <h1 className="mb-5 font-display xl:max-w-[600px] text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-white md:text-[54px]">
             Privacy Policy. <span className="text-navy-soft">Medical information is private — here is how we handle it.</span>
           </h1>
           <p className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">

@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { Icon } from '@/components/icon';
 import { Logo } from '@/components/logo';
 import { NAV_LINKS, SIGN_IN_URL } from '@/lib/site';
@@ -11,10 +12,30 @@ import { NAV_LINKS, SIGN_IN_URL } from '@/lib/site';
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const reduceMotion = useReducedMotion();
   const close = () => setMenuOpen(false);
 
+  // A soft shadow once the page scrolls under the header.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Escape closes the mobile menu.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   return (
-    <header className="sticky top-0 z-30 border-b border-border/70 bg-white/90 backdrop-blur">
+    <header
+      className={`sticky top-0 z-30 border-b border-border/70 bg-white/90 backdrop-blur transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_30px_-18px_rgba(23,59,87,0.35)]' : ''}`}
+    >
       <div className="mx-auto flex max-w-[1200px] items-center gap-6 px-6 py-3.5">
         <Link href="/" aria-label="AarogyaBuddy home" onClick={close}>
           <Logo size={32} />
@@ -57,8 +78,18 @@ export function SiteHeader() {
         </button>
       </div>
 
-      {menuOpen && (
-        <nav id="site-menu" aria-label="Main" className="flex flex-col gap-1 border-t border-border bg-white px-6 pt-3 pb-5 md:hidden">
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.nav
+            id="site-menu"
+            aria-label="Main"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-border bg-white md:hidden"
+          >
+            <div className="flex flex-col gap-1 px-6 pt-3 pb-5">
           {NAV_LINKS.map((l) => {
             const active = pathname === l.href;
             return (
@@ -67,7 +98,7 @@ export function SiteHeader() {
                 href={l.href}
                 aria-current={active ? 'page' : undefined}
                 onClick={close}
-                className={`flex h-11 items-center rounded-md px-3 text-[15px] font-medium text-navy ${active ? 'bg-primary-soft text-primary-ink' : ''}`}
+                className={`flex h-11 items-center rounded-md px-3 text-[15px] font-medium text-navy transition-colors hover:bg-bg ${active ? 'bg-primary-soft text-primary-ink' : ''}`}
               >
                 {l.label}
               </Link>
@@ -81,8 +112,10 @@ export function SiteHeader() {
               Book a demo
             </Link>
           </div>
-        </nav>
-      )}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -13,6 +13,7 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Pricing"
+        illustration="mobile-payments"
         title="Simple per-user pricing."
         lead="Pay only for the people who sign in. Every plan includes patient records, appointments and doctor management."
       />

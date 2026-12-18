@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# dotLottie player WASM, copied from node_modules by scripts/copy-lottie-wasm.mjs
+/public/lottie/*.wasm

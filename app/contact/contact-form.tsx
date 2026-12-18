@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import { Icon } from '@/components/icon';
+import { SuccessLottie } from '@/components/lottie/success-lottie';
 import {
   type ContactErrors,
   type ContactField,
@@ -91,10 +92,8 @@ export function ContactForm() {
 
   if (sent !== null) {
     return (
-      <div role="status" className="flex flex-col items-start gap-4 py-6">
-        <span className="inline-flex size-14 items-center justify-center rounded-full bg-primary-soft text-primary">
-          <Icon name="check" size={28} stroke={2.4} />
-        </span>
+      <div role="status" className="flex flex-col items-start gap-4 py-6 [&>span:first-child]:-m-2">
+        <SuccessLottie size={72} />
         <h2 className="font-display text-2xl font-semibold text-navy">Thanks, {sent}!</h2>
         <p className="text-slate-600">We’ve got your message and will get back to you soon.</p>
         <div className="mt-2 flex flex-wrap gap-3">
@@ -191,7 +190,7 @@ export function ContactForm() {
         aria-busy={pending || undefined}
         className="btn-pill h-[52px] bg-primary text-base text-white hover:bg-primary-hover disabled:opacity-70 sm:col-span-2"
       >
-        Send message <Icon name="arrowRight" />
+        {pending ? 'Sending…' : 'Send message'} <Icon name="arrowRight" />
       </button>
     </form>
   );

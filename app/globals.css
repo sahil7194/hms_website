@@ -9,6 +9,8 @@
 
 /* Design tokens — mirror of the "Foundations" board on the design canvas. */
 @theme {
+  /* 1440px: wide enough for the 3D hero beside the product demo. */
+  --breakpoint-hd: 90rem;
   /* AarogyaBuddy brand kit: Teal #087F8C, Navy #173B57, Mint #D9F2ED, Yellow #F4B942, Off-white #F7FAFC, Slate #344054 */
   --color-bg: #f7fafc;
   --color-surface: #ffffff;
@@ -125,6 +127,25 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
+  ::selection {
+    @apply bg-primary-soft text-navy;
+  }
+  /* Headings break into even lines; paragraphs avoid one-word last lines. */
+  h1,
+  h2,
+  h3,
+  blockquote {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   /* Everything that moves stops for people who ask for less motion. */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -165,7 +186,7 @@
 
 /* Public website */
 @utility btn-pill {
-  @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold whitespace-nowrap transition-colors;
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold whitespace-nowrap transition-[color,background-color,border-color,scale] duration-200 active:scale-[0.97];
 }
 @utility eyebrow {
   @apply mb-4 text-[13px] font-semibold tracking-[0.09em] text-primary uppercase;

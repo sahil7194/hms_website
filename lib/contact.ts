@@ -27,9 +27,9 @@ export const EMPTY_CONTACT: ContactValues = {
 };
 
 /** 10-digit Indian mobile, optionally prefixed with +91; "98765 43210" and "9876543210" both pass. */
-const MOBILE = /^(\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
+export const MOBILE = /^(\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
 /** The pattern Angular's Validators.email uses. */
-const EMAIL =
+export const EMAIL =
   /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
 const REQUIRED_TEXT: Partial<Record<ContactField, string>> = {
@@ -52,4 +52,10 @@ export function validateContact(v: ContactValues): ContactErrors {
   return errors;
 }
 
-export const firstName = (name: string) => name.trim().split(/\s+/)[0];
+/** Titles skipped when greeting someone by first name ("Dr. Asha Rao" → "Asha"). */
+const TITLES = /^(dr|mr|mrs|ms|miss|prof|shri|smt)\.?$/i;
+
+export function firstName(name: string) {
+  const words = name.trim().split(/\s+/);
+  return words.find((w) => !TITLES.test(w)) ?? words[0];
+}

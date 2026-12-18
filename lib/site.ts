@@ -19,4 +19,4 @@ export const NAV_LINKS = [
 ] as const;
 
 /** Every public route, for the sitemap. */
-export const ROUTES = ['/', '/about', '/pricing', '/contact', '/privacy'] as const;
+export const ROUTES = ['/', '/about', '/pricing', '/waitlist', '/contact', '/privacy'] as const;

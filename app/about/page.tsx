@@ -38,6 +38,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About us"
+        illustration="medicine"
         title="Making Healthcare More Connected."
         lead="Healthcare is an important part of everyone’s life, but managing the everyday processes around it can often be complicated."
       >

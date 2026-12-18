@@ -57,7 +57,7 @@ export function PricingCalculator() {
                       −
                     </span>
                   </button>
-                  <output htmlFor="price-users" className="min-w-[88px] text-center font-display text-[40px] leading-none font-bold text-navy">
+                  <output htmlFor="price-users" className="min-w-[88px] text-center font-display text-[40px] leading-none font-bold text-navy tabular-nums">
                     {users}
                   </output>
                   <button
@@ -111,12 +111,12 @@ export function PricingCalculator() {
               </p>
               <div>
                 <p className="mb-1 text-[15px]">Your monthly total</p>
-                <p className="font-display text-[48px] leading-[1.05] font-bold tracking-[-0.03em] text-white md:text-[56px]">
+                <p className="font-display text-[48px] leading-[1.05] font-bold tracking-[-0.03em] text-white tabular-nums md:text-[56px]">
                   ₹{total}
                   <span className="font-sans text-base font-medium tracking-normal text-navy-soft"> / month</span>
                 </p>
               </div>
-              <dl className="flex flex-col gap-2.5 border-t border-white/15 pt-[18px] text-[15px]">
+              <dl className="flex flex-col gap-2.5 border-t border-white/15 pt-[18px] text-[15px] tabular-nums">
                 <div className="flex justify-between gap-3">
                   <dt>{breakdownFor(users)}</dt>
                   <dd className="font-semibold text-white">₹{total}</dd>

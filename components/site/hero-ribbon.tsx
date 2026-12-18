@@ -2,9 +2,9 @@
  * The teal swoosh from the AarogyaBuddy logo, enlarged as a hero decoration.
  * Place inside a `relative overflow-hidden` section.
  */
-export function HeroRibbon({ animated = false }: { animated?: boolean }) {
+export function HeroRibbon({ animated = false, className = '' }: { animated?: boolean; className?: string }) {
   return (
-    <div className="pointer-events-none absolute -top-24 -right-36 hidden md:block" aria-hidden="true">
+    <div className={`pointer-events-none absolute -top-24 -right-36 hidden md:block ${className}`} aria-hidden="true">
       <svg
         viewBox="0 0 900 820"
         width="900"

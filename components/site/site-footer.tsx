@@ -17,15 +17,16 @@ export function SiteFooter() {
           <Logo tone="dark" size={32} />
           <p className="mt-3.5 max-w-xs">Your Complete Healthcare Partner.</p>
         </div>
-        <nav aria-label="Company" className="flex flex-[1_1_160px] flex-col gap-2.5">
+        <nav aria-label="Company" className="flex flex-[1_1_160px] flex-col items-start gap-2.5 max-md:gap-0">
           <p className="mb-1 font-semibold text-white">Company</p>
-          <Link href="/about" className="hover:text-white">About us</Link>
-          <Link href="/pricing" className="hover:text-white">Pricing</Link>
-          <Link href="/contact" className="hover:text-white">Contact us</Link>
+          <Link href="/about" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">About us</Link>
+          <Link href="/pricing" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">Pricing</Link>
+          <Link href="/waitlist" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">Join the waitlist</Link>
+          <Link href="/contact" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">Contact us</Link>
         </nav>
-        <nav aria-label="Legal" className="flex flex-[1_1_160px] flex-col gap-2.5">
+        <nav aria-label="Legal" className="flex flex-[1_1_160px] flex-col items-start gap-2.5 max-md:gap-0">
           <p className="mb-1 font-semibold text-white">Legal</p>
-          <Link href="/privacy" className="hover:text-white">Privacy policy</Link>
+          <Link href="/privacy" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">Privacy policy</Link>
         </nav>
       </div>
       <div className="mx-auto max-w-[1200px] border-t border-white/10 px-6 pt-5 pb-8 text-sm">

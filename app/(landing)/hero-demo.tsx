@@ -49,7 +49,7 @@ export function HeroDemo() {
                   <div key={s.label} className="rounded-xl border border-slate-100 bg-white p-3">
                     <p className="text-[11px] text-muted">{s.label}</p>
                     <div className="flex items-end justify-between">
-                      <span className={`font-display text-2xl font-bold ${s.accent ? 'text-primary' : 'text-navy'}`}>{s.value}</span>
+                      <span className={`font-display text-2xl font-bold tabular-nums ${s.accent ? 'text-primary' : 'text-navy'}`}>{s.value}</span>
                       <span className="spark">
                         {s.bars.map((b, i) => (
                           <i key={i} style={{ height: `${b}%`, animationDelay: `${i * 0.3}s` }}></i>
@@ -88,8 +88,8 @@ export function HeroDemo() {
           <p className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-mint-on-dark uppercase">
             <span className="size-2 animate-live-pulse rounded-full bg-brand-light"></span>Now serving
           </p>
-          <p className="font-display text-[42px] leading-[1.1] font-bold">A-{token}</p>
-          <p className="mt-1 text-xs text-navy-soft">Room 2 · Next A-{token + 1}, A-{token + 2}</p>
+          <p className="font-display text-[42px] leading-[1.1] font-bold tabular-nums">A-{token}</p>
+          <p className="mt-1 text-xs text-navy-soft tabular-nums">Room 2 · Next A-{token + 1}, A-{token + 2}</p>
         </div>
         <div className="absolute -top-2 -right-7 hidden w-[210px] animate-float rounded-2xl border border-border bg-white p-3.5 shadow-[0_20px_40px_-14px_rgba(23,59,87,0.28)] [animation-delay:-2s] sm:block" aria-hidden="true">
           <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-navy">
