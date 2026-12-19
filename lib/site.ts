@@ -8,8 +8,12 @@ export const THEME_COLOR = '#173B57';
 /** Public origin of this marketing site, used for canonical URLs, the sitemap and Open Graph. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
 
-/** Sign-in page of the AarogyaBuddy app (a separate deployment). */
-export const SIGN_IN_URL = `${(process.env.NEXT_PUBLIC_APP_URL || '').replace(/\/+$/, '')}/login`;
+/**
+ * Where the header's "Sign in" button goes: NEXT_PUBLIC_SIGN_IN_URL when set,
+ * otherwise ${NEXT_PUBLIC_APP_URL}/login (the AarogyaBuddy app is a separate deployment).
+ */
+export const SIGN_IN_URL =
+  process.env.NEXT_PUBLIC_SIGN_IN_URL?.trim() || `${(process.env.NEXT_PUBLIC_APP_URL || '').replace(/\/+$/, '')}/login`;
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
