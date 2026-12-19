@@ -8,12 +8,17 @@ export const THEME_COLOR = '#173B57';
 /** Public origin of this marketing site, used for canonical URLs, the sitemap and Open Graph. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
 
+/** The AarogyaBuddy app (a separate deployment). Used when no NEXT_PUBLIC_APP_URL is set at build time. */
+const DEFAULT_APP_URL = 'https://app.arogyabuddy.in';
+
 /**
  * Where the header's "Sign in" button goes: NEXT_PUBLIC_SIGN_IN_URL when set,
- * otherwise ${NEXT_PUBLIC_APP_URL}/login (the AarogyaBuddy app is a separate deployment).
+ * otherwise ${NEXT_PUBLIC_APP_URL}/login, otherwise the live app's login page.
+ * NEXT_PUBLIC_ values are baked in at build time, so they must be set on the host that builds the site.
  */
 export const SIGN_IN_URL =
-  process.env.NEXT_PUBLIC_SIGN_IN_URL?.trim() || `${(process.env.NEXT_PUBLIC_APP_URL || '').replace(/\/+$/, '')}/login`;
+  process.env.NEXT_PUBLIC_SIGN_IN_URL?.trim() ||
+  `${(process.env.NEXT_PUBLIC_APP_URL?.trim() || DEFAULT_APP_URL).replace(/\/+$/, '')}/login`;
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
