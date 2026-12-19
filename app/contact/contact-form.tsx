@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { Icon } from '@/components/icon';
 import { SuccessLottie } from '@/components/lottie/success-lottie';
 import {
@@ -13,6 +13,7 @@ import {
   TOPICS,
   validateContact,
 } from '@/lib/contact';
+import { RECAPTCHA_ENABLED, RECAPTCHA_REQUIRED, RecaptchaCheckbox, type RecaptchaHandle } from '@/components/recaptcha-checkbox';
 import { submitContact } from './actions';
 
 const ALL_TOUCHED = Object.fromEntries(Object.keys(EMPTY_CONTACT).map((k) => [k, true])) as Record<ContactField, boolean>;
@@ -25,6 +26,9 @@ export function ContactForm() {
   const [values, setValues] = useState<ContactValues>(EMPTY_CONTACT);
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [serverErrors, setServerErrors] = useState<ContactErrors>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [captcha, setCaptcha] = useState('');
+  const captchaRef = useRef<RecaptchaHandle>(null);
   /** First name of the sender once the message is accepted. */
   const [sent, setSent] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -73,11 +77,18 @@ export function ContactForm() {
       setTouched(ALL_TOUCHED);
       return;
     }
+    if (RECAPTCHA_ENABLED && !captcha) {
+      setFormError(RECAPTCHA_REQUIRED);
+      return;
+    }
+    setFormError(null);
     startTransition(async () => {
-      const result = await submitContact(values);
+      const result = await submitContact(values, captcha);
+      captchaRef.current?.reset(); // a token can be checked only once
       if (result.ok) setSent(result.firstName);
       else {
         setServerErrors(result.errors);
+        setFormError(result.formError ?? null);
         setTouched(ALL_TOUCHED);
       }
     });
@@ -87,6 +98,7 @@ export function ContactForm() {
     setValues(EMPTY_CONTACT);
     setTouched({});
     setServerErrors({});
+    setFormError(null);
     setSent(null);
   }
 
@@ -184,6 +196,20 @@ export function ContactForm() {
         </Link>
         .
       </p>
+      <RecaptchaCheckbox
+        ref={captchaRef}
+        className="sm:col-span-2"
+        onChange={(t) => {
+          setCaptcha(t);
+          if (t) setFormError(null);
+        }}
+      />
+      {formError && (
+        <p role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700 sm:col-span-2">
+          <Icon name="info" size={16} className="mt-0.5 shrink-0" />
+          {formError}
+        </p>
+      )}
       <button
         type="submit"
         disabled={pending}

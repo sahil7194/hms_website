@@ -157,6 +157,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     blocks: [
       { kind: 'p', text: "Our website may use cookies and similar technologies to support essential website functions, remember preferences, understand website usage and improve the user experience." },
       { kind: 'p', text: "You may manage cookies through your browser settings. Where required, we will seek appropriate permission before using non-essential cookies." },
+      { kind: 'p', text: "Our contact, waitlist and newsletter forms are protected by Google reCAPTCHA to prevent spam and abuse. When you send one of these forms, reCAPTCHA collects hardware and software information, such as device and browser data, and sends it to Google for analysis. Google's Privacy Policy and Terms of Service apply to this processing." },
       { kind: 'p', text: "Please refer to our Cookie Policy for further information." },
     ],
   },

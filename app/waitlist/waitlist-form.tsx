@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { Icon } from '@/components/icon';
 import { SuccessLottie } from '@/components/lottie/success-lottie';
 import { OFFER } from '@/lib/content/waitlist';
@@ -14,6 +14,7 @@ import {
   type WaitlistValues,
   validateWaitlist,
 } from '@/lib/waitlist';
+import { RECAPTCHA_ENABLED, RECAPTCHA_REQUIRED, RecaptchaCheckbox, type RecaptchaHandle } from '@/components/recaptcha-checkbox';
 import { joinWaitlist } from './actions';
 
 const ALL_TOUCHED = Object.fromEntries(Object.keys(EMPTY_WAITLIST).map((k) => [k, true])) as Record<WaitlistField, boolean>;
@@ -40,6 +41,9 @@ export function WaitlistForm() {
   const [values, setValues] = useState<WaitlistValues>(EMPTY_WAITLIST);
   const [touched, setTouched] = useState<Partial<Record<WaitlistField, boolean>>>({});
   const [serverErrors, setServerErrors] = useState<WaitlistErrors>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [captcha, setCaptcha] = useState('');
+  const captchaRef = useRef<RecaptchaHandle>(null);
   const [joined, setJoined] = useState<{ firstName: string; email: string } | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -87,11 +91,18 @@ export function WaitlistForm() {
       setTouched(ALL_TOUCHED);
       return;
     }
+    if (RECAPTCHA_ENABLED && !captcha) {
+      setFormError(RECAPTCHA_REQUIRED);
+      return;
+    }
+    setFormError(null);
     startTransition(async () => {
-      const result = await joinWaitlist(values);
+      const result = await joinWaitlist(values, captcha);
+      captchaRef.current?.reset(); // a token can be checked only once
       if (result.ok) setJoined({ firstName: result.firstName, email: result.email });
       else {
         setServerErrors(result.errors);
+        setFormError(result.formError ?? null);
         setTouched(ALL_TOUCHED);
       }
     });
@@ -101,6 +112,7 @@ export function WaitlistForm() {
     setValues(EMPTY_WAITLIST);
     setTouched({});
     setServerErrors({});
+    setFormError(null);
     setJoined(null);
   }
 
@@ -223,6 +235,19 @@ export function WaitlistForm() {
         />
         Send me launch updates on WhatsApp
       </label>
+      <RecaptchaCheckbox
+        ref={captchaRef}
+        onChange={(t) => {
+          setCaptcha(t);
+          if (t) setFormError(null);
+        }}
+      />
+      {formError && (
+        <p role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+          <Icon name="info" size={16} className="mt-0.5 shrink-0" />
+          {formError}
+        </p>
+      )}
       <button
         type="submit"
         disabled={pending}

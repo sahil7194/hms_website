@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { Icon } from '@/components/icon';
+import { RECAPTCHA_ENABLED, RECAPTCHA_REQUIRED, RecaptchaCheckbox, type RecaptchaHandle } from '@/components/recaptcha-checkbox';
 import { subscribe } from './actions';
 
 export function NewsletterForm() {
@@ -9,6 +10,8 @@ export function NewsletterForm() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [captcha, setCaptcha] = useState('');
+  const captchaRef = useRef<RecaptchaHandle>(null);
 
   if (done) {
     return (
@@ -26,8 +29,13 @@ export function NewsletterForm() {
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        if (RECAPTCHA_ENABLED && !captcha) {
+          setError(RECAPTCHA_REQUIRED);
+          return;
+        }
         startTransition(async () => {
-          const result = await subscribe(email);
+          const result = await subscribe(email, captcha);
+          captchaRef.current?.reset(); // a token can be checked only once
           if (result.ok) setDone(true);
           else setError(result.error);
         });
@@ -65,6 +73,14 @@ export function NewsletterForm() {
           {error}
         </p>
       )}
+      <RecaptchaCheckbox
+        ref={captchaRef}
+        theme="dark"
+        onChange={(t) => {
+          setCaptcha(t);
+          if (t) setError(null);
+        }}
+      />
     </form>
   );
 }
