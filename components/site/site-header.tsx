@@ -43,7 +43,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden flex-1 justify-center gap-8 text-[15px] font-medium md:flex">
           {NAV_LINKS.map((l) => {
-            const active = pathname === l.href;
+            const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(`${l.href}/`));
             return (
               <Link
                 key={l.href}
@@ -91,7 +91,7 @@ export function SiteHeader() {
           >
             <div className="flex flex-col gap-1 px-6 pt-3 pb-5">
           {NAV_LINKS.map((l) => {
-            const active = pathname === l.href;
+            const active = pathname === l.href || (l.href !== '/' && pathname.startsWith(`${l.href}/`));
             return (
               <Link
                 key={l.href}

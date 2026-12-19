@@ -1,10 +1,25 @@
 import type { MetadataRoute } from 'next';
-import { ROUTES, SITE_URL } from '@/lib/site';
+import { POSTS } from '@/lib/content/blog';
+import { SITE_PAGES, SITE_URL } from '@/lib/site';
 
+/** /sitemap.xml: every public page plus each blog article, with the article's date as its last change. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map((path) => ({
-    url: `${SITE_URL}${path === '/' ? '' : path}`,
-    changeFrequency: 'monthly',
-    priority: path === '/' ? 1 : 0.7,
+  const newestPost = POSTS[0]?.date;
+
+  const pages: MetadataRoute.Sitemap = SITE_PAGES.map((p) => ({
+    url: `${SITE_URL}${p.href === '/' ? '' : p.href}`,
+    changeFrequency: p.changeFrequency,
+    priority: p.priority,
+    // The blog index changes whenever an article is published.
+    ...(p.href === '/blog' && newestPost ? { lastModified: newestPost } : {}),
   }));
+
+  const posts: MetadataRoute.Sitemap = POSTS.map((p) => ({
+    url: `${SITE_URL}/blog/${p.slug}`,
+    lastModified: p.date,
+    changeFrequency: 'yearly',
+    priority: p.featured ? 0.7 : 0.6,
+  }));
+
+  return [...pages, ...posts];
 }
