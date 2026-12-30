@@ -4,6 +4,7 @@ import { Icon, type IconName } from '@/components/icon';
 import { HeroIllustration, hasIllustration } from '@/components/site/hero-illustration';
 import { PRIVACY_EFFECTIVE, PRIVACY_SECTIONS, PRIVACY_UPDATED, type PolicyBlock } from '@/lib/content/privacy';
 import { pageMetadata } from '@/lib/metadata';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 export const metadata = pageMetadata('Privacy policy – AarogyaBuddy', '/privacy');
 
@@ -37,7 +38,15 @@ function Block({ block: b }: { block: PolicyBlock }) {
           {b.items.map((it, i) => (
             <Fragment key={i}>
               <dt className="text-primary-ink">{it.label}</dt>
-              <dd>{it.text}</dd>
+              <dd>
+                {it.text === CONTACT_EMAIL ? (
+                  <a href={`mailto:${it.text}`} className="font-semibold text-primary-ink underline underline-offset-2 hover:text-navy">
+                    {it.text}
+                  </a>
+                ) : (
+                  it.text
+                )}
+              </dd>
             </Fragment>
           ))}
         </dl>

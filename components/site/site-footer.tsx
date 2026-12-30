@@ -1,6 +1,7 @@
 import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 /** The year is read when the page is prerendered and cached with the static shell, refreshed daily. */
 async function CopyrightYear() {
@@ -16,6 +17,7 @@ export function SiteFooter() {
         <div className="min-w-0 flex-[2_1_300px]">
           <Logo tone="dark" size={32} />
           <p className="mt-3.5 max-w-xs">Your Complete Healthcare Partner.</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-2.5 inline-flex items-center transition-colors hover:text-white max-md:min-h-11">{CONTACT_EMAIL}</a>
         </div>
         <nav aria-label="Company" className="flex flex-[1_1_160px] flex-col items-start gap-2.5 max-md:gap-0">
           <p className="mb-1 font-semibold text-white">Company</p>

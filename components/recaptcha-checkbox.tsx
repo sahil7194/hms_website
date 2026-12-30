@@ -23,8 +23,9 @@ declare global {
 
 const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim() ?? '';
 
-/** True when a site key was set at build time. Without one (local dev) the forms skip the checkbox. */
-export const RECAPTCHA_ENABLED = SITE_KEY.length > 0;
+/** Off under `next dev` and when NEXT_PUBLIC_RECAPTCHA_DISABLED=true, matching verifyRecaptcha on the server. */
+export const RECAPTCHA_ENABLED =
+  process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_RECAPTCHA_DISABLED !== 'true' && SITE_KEY.length > 0;
 
 export const RECAPTCHA_REQUIRED = 'Tick “I’m not a robot” before sending.';
 

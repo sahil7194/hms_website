@@ -1,17 +1,12 @@
-import { Icon, type IconName } from '@/components/icon';
+import { Icon } from '@/components/icon';
 import { HeroRibbon } from '@/components/site/hero-ribbon';
 import { pageMetadata } from '@/lib/metadata';
+import { CONTACT_EMAIL } from '@/lib/site';
 import { ContactForm } from './contact-form';
 
 export const metadata = pageMetadata('Contact us – AarogyaBuddy', '/contact');
 
-// Contact details and reply time are placeholders until the business confirms them.
-const CHANNELS: { icon: IconName; title: string; value: string }[] = [
-  { icon: 'mail', title: 'Email', value: '[support@aarogyabuddy.com]' },
-  { icon: 'phoneCall', title: 'Phone', value: '[+91 00000 00000] · [Mon–Sat, 9 AM–7 PM]' },
-  { icon: 'mapPin', title: 'Registered office', value: '[Legal Company Name], [Registered Office Address]' },
-];
-
+// The reply time is a placeholder until the business confirms it.
 const NEXT_STEPS = [
   { title: 'Reply', text: 'We get back to you within [1 business day].' },
   { title: 'Walkthrough', text: 'A short demo built around your clinic’s workflow.' },
@@ -28,19 +23,17 @@ export default function ContactPage() {
           <h1 className="mb-8 font-display text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-navy md:text-[52px]">
             Let’s talk about your clinic. <span className="text-navy-muted">Questions, a demo or help with your account — we’re here.</span>
           </h1>
-          <ul>
-            {CHANNELS.map((c) => (
-              <li key={c.title} className="flex gap-4 border-t border-border/70 py-[22px]">
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <Icon name={c.icon} size={22} />
-                </span>
-                <div>
-                  <p className="font-semibold text-navy">{c.title}</p>
-                  <p className="text-[15px] text-slate-600">{c.value}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="flex gap-4 border-t border-border/70 py-[22px]">
+            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+              <Icon name="mail" size={22} />
+            </span>
+            <div>
+              <p className="font-semibold text-navy">Email</p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center text-[15px] font-medium text-primary hover:text-primary-hover hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </div>
           <div className="mt-4 rounded-2xl border border-border/70 bg-bg p-6">
             <p className="mb-3.5 font-semibold text-navy">What happens next</p>
             <ol className="flex flex-col gap-3 text-[15px]">

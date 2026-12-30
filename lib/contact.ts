@@ -28,6 +28,8 @@ export const EMPTY_CONTACT: ContactValues = {
 
 /** 10-digit Indian mobile, optionally prefixed with +91; "98765 43210" and "9876543210" both pass. */
 export const MOBILE = /^(\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
+/** A number that passed MOBILE, as the backend stores it: +919876543210. */
+export const toE164 = (phone: string) => `+91${phone.replace(/\D/g, '').slice(-10)}`;
 /** The pattern Angular's Validators.email uses. */
 export const EMAIL =
   /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
@@ -45,6 +47,8 @@ export function validateContact(v: ContactValues): ContactErrors {
   for (const [field, text] of Object.entries(REQUIRED_TEXT) as [ContactField, string][]) {
     if (!v[field].trim()) errors[field] = text;
   }
+  if (!errors.name && v.name.trim().length > 150) errors.name = 'Use at most 150 characters.';
+  if (!errors.organisation && v.organisation.trim().length > 200) errors.organisation = 'Use at most 200 characters.';
   if (!errors.email && !EMAIL.test(v.email)) errors.email = 'Enter a valid email.';
   if (!errors.phone && !MOBILE.test(v.phone)) errors.phone = 'Check the format.';
   if (!(ROLES as readonly string[]).includes(v.role)) errors.role = 'Invalid value.';

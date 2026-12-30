@@ -4,17 +4,17 @@ export const RECAPTCHA_FAILED = 'We couldn’t confirm you’re not a robot. Tic
 
 /**
  * Asks Google whether a reCAPTCHA v2 token is genuine and unused.
- * Without RECAPTCHA_SECRET_KEY the check is skipped outside production (local dev) and fails in production,
- * so a missing key on the host blocks spam instead of letting everything through.
+ * Skipped under `next dev` and when NEXT_PUBLIC_RECAPTCHA_DISABLED=true (local `npm run start`), where the
+ * checkbox is not shown. Otherwise a missing RECAPTCHA_SECRET_KEY
+ * fails the check, so it blocks spam instead of letting everything through.
  */
 export async function verifyRecaptcha(token: unknown): Promise<boolean> {
+  if (process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_RECAPTCHA_DISABLED === 'true') return true;
+
   const secret = process.env.RECAPTCHA_SECRET_KEY;
   if (!secret) {
-    if (process.env.NODE_ENV === 'production') {
-      console.error('[recaptcha] RECAPTCHA_SECRET_KEY is not set; rejecting the submission.');
-      return false;
-    }
-    return true;
+    console.error('[recaptcha] RECAPTCHA_SECRET_KEY is not set; rejecting the submission.');
+    return false;
   }
   if (typeof token !== 'string' || token.length === 0 || token.length > 4000) return false;
 

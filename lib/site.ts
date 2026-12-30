@@ -3,6 +3,8 @@
 export const SITE_NAME = 'AarogyaBuddy';
 export const SITE_DESCRIPTION =
   'AarogyaBuddy – one connected platform to manage patient records, appointments, doctors and everyday healthcare operations.';
+/** The one public contact address, for every purpose: enquiries, support and privacy requests. */
+export const CONTACT_EMAIL = 'info@arogyabuddy.in';
 export const THEME_COLOR = '#173B57';
 
 /** Public origin of this marketing site, used for canonical URLs, the sitemap and Open Graph. */

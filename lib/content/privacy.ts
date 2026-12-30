@@ -1,4 +1,6 @@
-/** Privacy policy text, from the AarogyaBuddy content document. [Bracketed] values are placeholders to fill in. */
+import { CONTACT_EMAIL } from '@/lib/site';
+
+/** Privacy policy text, from the AarogyaBuddy content document. */
 export type PolicyBlock =
   | { kind: 'p' | 'h'; text: string }
   | { kind: 'ul' | 'contact'; items: { label?: string; text: string }[] };
@@ -18,7 +20,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
       { kind: 'p', text: "At AarogyaBuddy, we understand that personal information, especially medical information, is private and deserves careful handling." },
       { kind: 'p', text: "This Privacy Policy explains how AarogyaBuddy collects, uses, stores and shares information when you visit our website, use our platform or interact with our services." },
       { kind: 'p', text: "Our aim is to make healthcare management simpler while treating the information entrusted to us with care and responsibility." },
-      { kind: 'p', text: "AarogyaBuddy is operated by [Legal Company Name], having its registered office at [Registered Office Address] (\"we\", \"us\" or \"our\")." },
+      { kind: 'p', text: "In this policy, \"we\", \"us\" and \"our\" refer to AarogyaBuddy." },
       { kind: 'p', text: "By using our website or platform, you acknowledge that you have read this Privacy Policy." },
     ],
   },
@@ -200,11 +202,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     blocks: [
       { kind: 'p', text: "If you have questions, requests or concerns regarding this Privacy Policy or the handling of your personal information, you can contact us at:" },
       { kind: 'contact', items: [
-        { label: "Operated by", text: "[Legal Company Name]" },
-        { label: "Registered address", text: "[Registered Office Address]" },
-        { label: "Privacy / grievance contact", text: "[Name and Designation]" },
-        { label: "Email", text: "[privacy@aarogyabuddy.com]" },
-        { label: "Website", text: "[www.aarogyabuddy.com]" },
+        { label: "Email", text: CONTACT_EMAIL },
       ] },
       { kind: 'p', text: "We will review privacy-related requests and complaints and respond in accordance with applicable law." },
     ],
