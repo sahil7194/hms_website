@@ -67,7 +67,7 @@ export const FAQ = [
   },
   {
     q: 'Is my patients’ data safe?',
-    a: 'We use role-based access, secure data transmission, access logs and regular backups. See our privacy policy for details.',
+    a: 'We use role-based access, secure data transmission, access logs and regular backups. See our [privacy policy](/privacy) for details.',
   },
 ];
 

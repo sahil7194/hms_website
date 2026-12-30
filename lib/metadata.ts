@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
-import { SITE_DESCRIPTION, SITE_NAME } from './site';
+import { SITE_NAME } from './site';
 
 /** Social preview: the brand kit's horizontal logo (with slogan) centred on white, 1200 × 630. */
 const OG_IMAGE = { url: '/og-image.png', width: 1200, height: 630, alt: `${SITE_NAME} — Your Complete Healthcare Partner.` };
 
-/** Per-page metadata: the Angular route title, plus canonical, Open Graph and Twitter tags for that path. */
-export function pageMetadata(title: string, path: string, description = SITE_DESCRIPTION): Metadata {
+/**
+ * Per-page metadata: title, description, canonical, Open Graph and Twitter tags for that path.
+ * Every page needs its own title and description: search results show them, and repeated ones get ignored.
+ */
+export function pageMetadata(title: string, path: string, description: string): Metadata {
   return {
     title: { absolute: title },
     description,

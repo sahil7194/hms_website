@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { ReadingProgress, ShareButtons, TableOfContents } from '@/components/blog/article-client';
-import { BlogCover } from '@/components/blog/blog-cover';
+import { BlogCover, COVER_ALT } from '@/components/blog/blog-cover';
 import { Byline, CategoryTag, PostCard } from '@/components/blog/post-parts';
 import { Icon } from '@/components/icon';
 import { Logo } from '@/components/logo';
+import { JsonLd } from '@/components/site/json-ld';
+import { RichText } from '@/components/site/rich-text';
 import { type Block, getPost, POSTS, type Post, relatedPosts, tocOf, wordCount } from '@/lib/content/blog';
 import { pageMetadata } from '@/lib/metadata';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
@@ -18,7 +20,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  const base = pageMetadata(`${post.title} – AarogyaBuddy`, `/blog/${post.slug}`, post.excerpt);
+  const title = post.title.includes(SITE_NAME) ? post.title : `${post.title} – ${SITE_NAME}`;
+  const base = pageMetadata(title, `/blog/${post.slug}`, post.excerpt);
   return {
     ...base,
     openGraph: { ...base.openGraph, type: 'article', publishedTime: post.date, section: post.category, tags: post.tags },
@@ -33,9 +36,13 @@ function ArticleBlock({ block, index }: { block: Block; index: number }) {
   switch (block.type) {
     case 'p':
       return index === 0 ? (
-        <p className="mb-6 text-lg leading-[1.7] text-pretty text-navy md:text-[19px]">{block.text}</p>
+        <p className="mb-6 text-lg leading-[1.7] text-pretty text-navy md:text-[19px]">
+          <RichText text={block.text} />
+        </p>
       ) : (
-        <p className="mb-[18px] text-pretty">{block.text}</p>
+        <p className="mb-[18px] text-pretty">
+          <RichText text={block.text} />
+        </p>
       );
     case 'h2':
       return null; // rendered by the caller, which numbers them
@@ -148,15 +155,26 @@ async function PostContent({ params }: { params: PageProps<'/blog/[slug]'>['para
     datePublished: post.date,
     articleSection: post.category,
     wordCount: wordCount(post),
-    author: { '@type': 'Organization', name: `${SITE_NAME} team` },
+    author: { '@type': 'Organization', name: `${SITE_NAME} team`, url: `${SITE_URL}/about` },
     publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` } },
     image: `${SITE_URL}/og-image.png`,
     mainEntityOfPage: url,
   };
+  // The path Google shows above the result: Home › Blog › article.
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: url },
+    ],
+  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbLd} />
       <ReadingProgress targetId="article" />
 
       <section className="relative overflow-clip bg-bg bg-dots px-5 pt-8 pb-[120px] md:px-6 md:pt-12 md:pb-[190px]">
@@ -192,7 +210,7 @@ async function PostContent({ params }: { params: PageProps<'/blog/[slug]'>['para
       </section>
 
       <div className="relative mx-auto -mt-[100px] max-w-[1100px] px-5 md:-mt-[150px] md:px-6">
-        <BlogCover kind={post.cover} fit="meet" className="h-[210px] rounded-[18px] shadow-[0_40px_80px_-40px_rgb(23_59_87/0.35)] sm:h-[320px] md:h-[440px] md:rounded-[28px]" />
+        <BlogCover kind={post.cover} label={COVER_ALT[post.cover]} fit="meet" className="h-[210px] rounded-[18px] shadow-[0_40px_80px_-40px_rgb(23_59_87/0.35)] sm:h-[320px] md:h-[440px] md:rounded-[28px]" />
       </div>
 
       <div className="mx-auto grid max-w-[1100px] gap-x-[72px] px-5 pt-6 md:px-6 lg:grid-cols-[minmax(0,1fr)_260px]">

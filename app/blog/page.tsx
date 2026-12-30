@@ -8,7 +8,7 @@ import { BlogBrowser, type BrowserItem } from './blog-browser';
 import { NewsletterForm } from './newsletter-form';
 
 export const metadata = pageMetadata(
-  'Blog – AarogyaBuddy',
+  'Clinic management blog: practical guides – AarogyaBuddy',
   '/blog',
   'Practical guides on clinic operations, patient experience, billing and data safety, plus what’s new in AarogyaBuddy.',
 );

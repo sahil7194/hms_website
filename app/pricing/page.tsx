@@ -2,11 +2,16 @@ import Link from 'next/link';
 import { Icon } from '@/components/icon';
 import { PageHero } from '@/components/site/page-hero';
 import { SectionHeading } from '@/components/site/section-heading';
-import { FAQ } from '@/lib/content/pricing';
+import { RichText } from '@/components/site/rich-text';
+import { FAQ, PLANS } from '@/lib/content/pricing';
 import { pageMetadata } from '@/lib/metadata';
 import { PricingCalculator } from './pricing-calculator';
 
-export const metadata = pageMetadata('Pricing – AarogyaBuddy', '/pricing');
+export const metadata = pageMetadata(
+  'Clinic software pricing & plans – AarogyaBuddy',
+  '/pricing',
+  `AarogyaBuddy plans for solo doctors, clinics and hospitals, from ₹${PLANS[0].rate} a month. Work out the monthly price for your team size.`,
+);
 
 export default function PricingPage() {
   return (
@@ -38,7 +43,7 @@ export default function PricingPage() {
                     <Icon name="chevronDown" />
                   </span>
                 </summary>
-                <p className="px-6 pb-6 text-slate-600">{q.a}</p>
+                <p className="px-6 pb-6 text-slate-600"><RichText text={q.a} /></p>
               </details>
             ))}
           </div>

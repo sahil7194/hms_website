@@ -7,8 +7,11 @@ export const SITE_DESCRIPTION =
 export const CONTACT_EMAIL = 'info@arogyabuddy.in';
 export const THEME_COLOR = '#173B57';
 
-/** Public origin of this marketing site, used for canonical URLs, the sitemap and Open Graph. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+/**
+ * Public origin of this marketing site, used for canonical URLs, the sitemap and Open Graph.
+ * This is the www site, not the app at app.arogyabuddy.in, which has no sitemap.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://www.arogyabuddy.in').replace(/\/+$/, '');
 
 /** The AarogyaBuddy app (a separate deployment). Used when no NEXT_PUBLIC_APP_URL is set at build time. */
 const DEFAULT_APP_URL = 'https://app.arogyabuddy.in';

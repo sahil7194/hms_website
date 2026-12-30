@@ -9,6 +9,7 @@ export type Category = (typeof CATEGORIES)[number];
 export type CoverKind = 'wait' | 'queue' | 'remind' | 'bill' | 'privacy' | 'digital' | 'product';
 
 export type Block =
+  /** `[link text](/path)` in the text becomes a link. */
   | { type: 'p'; text: string }
   | { type: 'h2'; id: string; text: string }
   | { type: 'tip'; title: string; text: string }
@@ -75,7 +76,7 @@ const POSTS_DATA: Post[] = [
       { type: 'h2', id: 'check-in', text: 'Check patients in before they arrive' },
       {
         type: 'p',
-        text: 'Collecting name, age, contact number and the reason for the visit at the desk takes two to three minutes per patient. Ask returning patients to confirm details by message the day before, so arrival is a single tap for your receptionist.',
+        text: 'Collecting name, age, contact number and the reason for the visit at the desk takes two to three minutes per patient. Ask returning patients to confirm details in an [appointment reminder](/blog/appointment-reminders-no-shows) the day before, so arrival is a single tap for your receptionist.',
       },
       {
         type: 'checklist',
@@ -88,13 +89,13 @@ const POSTS_DATA: Post[] = [
       { type: 'h2', id: 'show-queue', text: 'Show the queue, not just the wait' },
       {
         type: 'p',
-        text: 'Uncertainty makes waiting feel longer. A simple screen with the token now being served, the room and who’s next lets patients step out for tea without fear of missing their turn, and stops the front desk being asked “how much longer?” every few minutes.',
+        text: 'Uncertainty makes waiting feel longer. A [live queue screen](/blog/live-queue-screens) with the token now being served, the room and who’s next lets patients step out for tea without fear of missing their turn, and stops the front desk being asked “how much longer?” every few minutes.',
       },
       { type: 'quote', text: 'Uncertainty makes waiting feel longer. Let patients see the line moving.' },
       { type: 'h2', id: 'notes', text: 'Keep consult notes in one place' },
       {
         type: 'p',
-        text: 'Every minute a doctor spends looking for last month’s prescription or a lab report is a minute added to everyone behind. When history, vitals and past prescriptions open with the patient’s token, consults stay on time.',
+        text: 'Every minute a doctor spends looking for last month’s prescription or a lab report is a minute added to everyone behind. When history, vitals and past prescriptions open from [digital patient records](/blog/paper-registers-to-digital-records), consults stay on time.',
       },
       { type: 'h2', id: 'start', text: 'Start with one change' },
       {
@@ -119,7 +120,7 @@ const POSTS_DATA: Post[] = [
       { type: 'h2', id: 'three-things', text: 'Show three things, large' },
       {
         type: 'p',
-        text: 'The token being served now, the room or doctor, and the next two tokens. That is enough for patients to plan a short walk or a phone call without worrying.',
+        text: 'The token being served now, the room or doctor, and the next two tokens. That is enough for patients to plan a short walk or a phone call without worrying, and it is one of the simplest ways to [shorten the wait in your clinic](/blog/shorten-clinic-waiting-room).',
       },
       {
         type: 'checklist',
@@ -165,7 +166,7 @@ const POSTS_DATA: Post[] = [
       { type: 'h2', id: 'reschedule', text: 'Offer a one-tap reschedule' },
       {
         type: 'p',
-        text: 'When rescheduling is a single tap, patients use it. You get the slot back in time to offer it to a walk-in or someone on the waiting list.',
+        text: 'When rescheduling is a single tap, patients use it. You get the slot back in time to offer it to a walk-in or someone on the waiting list, which also helps [keep the waiting room moving](/blog/shorten-clinic-waiting-room).',
       },
       {
         type: 'checklist',
@@ -196,7 +197,7 @@ const POSTS_DATA: Post[] = [
       { type: 'h2', id: 'queue', text: 'A refreshed queue display' },
       {
         type: 'p',
-        text: 'The waiting-room display has larger tokens, a calmer colour scheme and a gentle chime when the token changes.',
+        text: 'The waiting-room display has larger tokens, a calmer colour scheme and a gentle chime when the token changes. See [what patients want from a queue screen](/blog/live-queue-screens).',
       },
       { type: 'note', text: 'Product updates are drafts until the features ship. Release dates may change.' },
     ],
@@ -273,7 +274,7 @@ const POSTS_DATA: Post[] = [
       { type: 'h2', id: 'devices', text: 'Look after your devices' },
       {
         type: 'p',
-        text: 'Keep phones and computers updated, use a screen lock, and avoid saving patient files to personal devices or chat apps.',
+        text: 'Keep phones and computers updated, use a screen lock, and avoid saving patient files to personal devices or chat apps. Still on paper? Here is how to [move to digital records](/blog/paper-registers-to-digital-records) in stages.',
       },
       { type: 'h2', id: 'backups', text: 'Back up, and test the backup' },
       {
@@ -304,7 +305,7 @@ const POSTS_DATA: Post[] = [
       { type: 'h2', id: 'returning', text: 'Add returning patients as they visit' },
       {
         type: 'p',
-        text: 'When a returning patient comes in, create their record then, with their last prescription and key history. Within a few months, most active patients are digital.',
+        text: 'When a returning patient comes in, create their record then, with their last prescription and key history. Within a few months, most active patients are digital. Set up logins and backups early with our [patient records safety checklist](/blog/patient-records-safety-checklist).',
       },
       {
         type: 'tip',
@@ -335,7 +336,10 @@ function blockText(b: Block): string {
   }
 }
 
-export const wordCount = (post: Post) => [post.title, post.excerpt, ...post.body.map(blockText)].join(' ').split(/\s+/).length;
+/** Drops the address from `[link text](/path)`, so only words people read are counted. */
+const withoutLinks = (text: string) => text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+
+export const wordCount = (post: Post) => withoutLinks([post.title, post.excerpt, ...post.body.map(blockText)].join(' ')).split(/\s+/).length;
 
 /** Reading time from the article's own words, rounded up, at least 1 minute. */
 export const readMinutes = (post: Post) => Math.max(1, Math.ceil(wordCount(post) / WORDS_PER_MINUTE));

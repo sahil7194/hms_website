@@ -6,7 +6,11 @@ import { PRIVACY_EFFECTIVE, PRIVACY_SECTIONS, PRIVACY_UPDATED, type PolicyBlock 
 import { pageMetadata } from '@/lib/metadata';
 import { CONTACT_EMAIL } from '@/lib/site';
 
-export const metadata = pageMetadata('Privacy policy – AarogyaBuddy', '/privacy');
+export const metadata = pageMetadata(
+  'Privacy policy – AarogyaBuddy',
+  '/privacy',
+  'How AarogyaBuddy collects, uses, stores and protects personal and medical information, who can see it, and how to access, correct or delete yours.',
+);
 
 const KEY_POINTS: { icon: IconName; title: string; text: string }[] = [
   { icon: 'roles', title: 'Never made public', text: 'We do not make patient medical information publicly available.' },
@@ -65,9 +69,10 @@ export default function PrivacyPage() {
             </div>
           )}
           <p className="eyebrow text-mint-on-dark!">Legal</p>
-          <h1 className="mb-5 font-display xl:max-w-[600px] text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-white md:text-[54px]">
-            Privacy Policy. <span className="text-navy-soft">Medical information is private — here is how we handle it.</span>
-          </h1>
+          <div className="mb-5 font-display text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-white md:text-[54px] xl:max-w-[600px]">
+            <h1 className="inline">Privacy Policy.</h1>{' '}
+            <p className="inline text-navy-soft">Medical information is private — here is how we handle it.</p>
+          </div>
           <p className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
             <span className="inline-flex items-center gap-1.5">
               <span className="text-mint-on-dark">

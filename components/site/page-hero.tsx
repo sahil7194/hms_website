@@ -20,9 +20,10 @@ export function PageHero({ eyebrow, title, lead = '', illustration, children }: 
       <div className="relative mx-auto max-w-[1200px] border-x border-dashed border-border/80 px-6 pt-20 pb-20 md:pt-24">
         <div className="max-w-[760px]">
           <p className="eyebrow">{eyebrow}</p>
-          <h1 className="font-display text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-navy md:text-[54px]">
-            {title} <span className="text-navy-muted">{lead}</span>
-          </h1>
+          {/* One visual heading, but only the title is the h1: search engines may use the h1 as the result's title. */}
+          <div className="font-display text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-navy md:text-[54px]">
+            <h1 className="inline">{title}</h1> {lead && <p className="inline text-navy-muted">{lead}</p>}
+          </div>
           {children}
         </div>
         {art && (

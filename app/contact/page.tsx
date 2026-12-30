@@ -4,7 +4,11 @@ import { pageMetadata } from '@/lib/metadata';
 import { CONTACT_EMAIL } from '@/lib/site';
 import { ContactForm } from './contact-form';
 
-export const metadata = pageMetadata('Contact us – AarogyaBuddy', '/contact');
+export const metadata = pageMetadata(
+  'Book a demo or contact us – AarogyaBuddy',
+  '/contact',
+  'Book a free AarogyaBuddy demo built around your clinic’s workflow, or ask a question about plans, setup or your account. Email or send us a message.',
+);
 
 // The reply time is a placeholder until the business confirms it.
 const NEXT_STEPS = [
@@ -20,9 +24,10 @@ export default function ContactPage() {
       <div className="relative mx-auto flex max-w-[1200px] flex-wrap gap-14 border-x border-dashed border-border/80 px-6 pt-20 pb-24 md:pt-24 md:pb-[120px]">
         <div className="min-w-0 flex-[1_1_400px]">
           <p className="eyebrow">Contact us</p>
-          <h1 className="mb-8 font-display text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-navy md:text-[52px]">
-            Let’s talk about your clinic. <span className="text-navy-muted">Questions, a demo or help with your account — we’re here.</span>
-          </h1>
+          <div className="mb-8 font-display text-[38px] leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-navy md:text-[52px]">
+            <h1 className="inline">Let’s talk about your clinic.</h1>{' '}
+            <p className="inline text-navy-muted">Questions, a demo or help with your account — we’re here.</p>
+          </div>
           <div className="flex gap-4 border-t border-border/70 py-[22px]">
             <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
               <Icon name="mail" size={22} />

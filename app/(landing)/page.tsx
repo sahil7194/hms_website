@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { Icon } from '@/components/icon';
 import { SuccessLottie } from '@/components/lottie/success-lottie';
+import { JsonLd } from '@/components/site/json-ld';
 import { SectionHeading } from '@/components/site/section-heading';
 import { pageMetadata } from '@/lib/metadata';
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import {
   DAYS,
   FOR_DOCTORS,
@@ -24,11 +26,42 @@ import { HeroDemo } from './hero-demo';
 import { LandingMotion } from './landing-motion';
 import './landing.css';
 
-export const metadata = pageMetadata('AarogyaBuddy – Healthcare Management, Made Simpler', '/');
+export const metadata = pageMetadata(
+  'AarogyaBuddy – Clinic & Hospital Management Software',
+  '/',
+  'Run your clinic or hospital from one place: appointments, patient records, live queue, prescriptions and billing, shared by front desk and doctors.',
+);
+
+/** Tells search engines the site's name and logo, and who runs it. The alternate name is the spelling used in our domain. */
+const SITE_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      alternateName: 'ArogyaBuddy',
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon-512.png`,
+      description: SITE_DESCRIPTION,
+      email: CONTACT_EMAIL,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      alternateName: 'ArogyaBuddy',
+      url: `${SITE_URL}/`,
+      inLanguage: 'en-IN',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 export default function LandingPage() {
   return (
     <LandingMotion>
+      <JsonLd data={SITE_LD} />
       {/* Hero */}
       <section className="relative overflow-hidden bg-bg bg-dots" data-loop>
         <Hero3D />

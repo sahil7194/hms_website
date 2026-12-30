@@ -205,17 +205,30 @@ const ART: Record<CoverKind, React.ReactNode> = {
   ),
 };
 
+/** What each cover shows, for people and search engines that can't see it. */
+export const COVER_ALT: Record<CoverKind, string> = {
+  wait: 'Patients seated in a clinic waiting room',
+  queue: 'Waiting-room screen showing token A-12 now being served in room 2',
+  remind: 'Phone showing appointment reminder messages beside a calendar',
+  bill: 'Clinic invoice with a GST line and a rupee coin',
+  privacy: 'Shield with a padlock protecting patient records',
+  digital: 'Paper register turning into a digital patient record',
+  product: 'AarogyaBuddy dashboard with a “New” badge',
+};
+
 interface BlogCoverProps {
   kind: CoverKind;
+  /** Describes the picture. Leave out where the cover only decorates a linked title. */
+  label?: string;
   className?: string;
   /** `slice` fills the box and crops; `meet` shows the whole drawing (for very wide boxes). */
   fit?: 'slice' | 'meet';
 }
 
-/** Flat brand illustration used as an article's cover (decorative). */
-export function BlogCover({ kind, className = '', fit = 'slice' }: BlogCoverProps) {
+/** Flat brand illustration used as an article's cover. */
+export function BlogCover({ kind, label, className = '', fit = 'slice' }: BlogCoverProps) {
   return (
-    <div aria-hidden="true" className={`relative overflow-hidden ${BG[kind]} ${className}`}>
+    <div {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} className={`relative overflow-hidden ${BG[kind]} ${className}`}>
       <svg viewBox="0 0 400 240" preserveAspectRatio={`xMidYMid ${fit}`} className="absolute inset-0 size-full font-sans">
         {ART[kind]}
       </svg>

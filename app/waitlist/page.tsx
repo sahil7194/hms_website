@@ -8,7 +8,7 @@ import { WaitlistForm } from './waitlist-form';
 export const metadata = pageMetadata(
   'Join the waitlist – AarogyaBuddy',
   '/waitlist',
-  'Join the AarogyaBuddy waitlist and lock in the founding clinic offer before launch.',
+  'Join the AarogyaBuddy waitlist to lock in the founding clinic offer and get early access to our clinic management software before launch.',
 );
 
 const AVATARS = [

@@ -4,7 +4,11 @@ import { PageHero } from '@/components/site/page-hero';
 import { SectionHeading } from '@/components/site/section-heading';
 import { pageMetadata } from '@/lib/metadata';
 
-export const metadata = pageMetadata('About us – AarogyaBuddy', '/about');
+export const metadata = pageMetadata(
+  'About us: healthcare software made simple – AarogyaBuddy',
+  '/about',
+  'Why we build AarogyaBuddy: easy-to-use software that helps hospitals, clinics and doctors organise patients, appointments, staff and medical records.',
+);
 
 interface Point {
   icon: IconName;
