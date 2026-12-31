@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
+import { BASE_KEYWORDS } from '@/lib/keywords';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, THEME_COLOR } from '@/lib/site';
 import { inter, jetbrainsMono, poppins } from './fonts';
 import './globals.css';
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
   description: SITE_DESCRIPTION,
+  keywords: BASE_KEYWORDS,
   applicationName: SITE_NAME,
   icons: {
     icon: [
