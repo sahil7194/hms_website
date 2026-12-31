@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { POSTS } from '@/lib/content/blog';
 import { SITE_PAGES, SITE_URL } from '@/lib/site';
 
-/** /sitemap.xml: every public page plus each blog article, with the article's date as its last change. */
+/** /sitemap.xml, website pages only (Google rejects addresses of another host, such as the app's): every public page plus each blog article, with the article's date as its last change. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const newestPost = POSTS[0]?.date;
 
