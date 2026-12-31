@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): P
   // Google cuts titles at about 60 characters: long ones go without the site name, which it shows above the result anyway.
   const branded = `${post.title} – ${SITE_NAME}`;
   const title = post.title.includes(SITE_NAME) || branded.length > 65 ? post.title : branded;
-  const base = pageMetadata(title, `/blog/${post.slug}`, post.excerpt, { ownImage: true });
+  const base = pageMetadata(title, `/blog/${post.slug}`, post.description ?? post.excerpt, { ownImage: true });
   return {
     ...base,
     openGraph: { ...base.openGraph, type: 'article', publishedTime: post.date, section: post.category, tags: post.tags },
@@ -159,7 +159,7 @@ async function PostContent({ params }: { params: PageProps<'/blog/[slug]'>['para
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.excerpt,
+    description: post.description ?? post.excerpt,
     datePublished: post.date,
     articleSection: post.category,
     wordCount: wordCount(post),

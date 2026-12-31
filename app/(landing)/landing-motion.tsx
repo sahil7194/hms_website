@@ -86,13 +86,24 @@ export function LandingMotion({ children }: { children: React.ReactNode }) {
       );
     });
 
+    // Where the journey scene scrolls sideways, keyboards can focus and scroll it too.
+    const stage = root.querySelector<HTMLElement>('[data-journey-stage]');
+    if (stage) {
+      const resize = new ResizeObserver(() => {
+        if (stage.scrollWidth > stage.clientWidth) stage.tabIndex = 0;
+        else stage.removeAttribute('tabindex');
+      });
+      resize.observe(stage);
+      stops.push(() => resize.disconnect());
+    }
+
     if (!reduceMotion) {
       // On narrow screens the journey scene scrolls sideways: keep the walking patient in view.
-      const stage = root.querySelector<HTMLElement>('[data-journey-stage]');
       const walker = root.querySelector<SVGElement>('.walker');
       let lastScene = -1;
       const follow = setInterval(() => {
         if (!stage || !walker || stage.scrollWidth <= stage.clientWidth) return;
+        if (document.activeElement === stage) return; // someone is scrolling it by keyboard
         const time = Number(walker.getAnimations()[0]?.currentTime ?? 0);
         // Pan a second early, so the camera moves while the patient walks.
         const scene = Math.floor(((time + 1000) % JOURNEY_LOOP_MS) / (JOURNEY_LOOP_MS / 4));

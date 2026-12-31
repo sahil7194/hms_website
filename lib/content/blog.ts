@@ -21,7 +21,10 @@ export type Block =
 export interface Post {
   slug: string;
   title: string;
+  /** Shown on the cards and under the title. */
   excerpt: string;
+  /** For search results, about 150 characters. Falls back to the excerpt. */
+  description?: string;
   category: Category;
   /** ISO date, yyyy-mm-dd. */
   date: string;
@@ -108,6 +111,8 @@ const POSTS_DATA: Post[] = [
     slug: 'live-queue-screens',
     title: 'Live queue screens: what patients actually want to see',
     excerpt: 'Token number, room and who’s next. Why less information on the screen works better.',
+    description:
+      'What to show on a clinic queue screen: the token now serving, the room or doctor and who’s next. Plus what to leave off, and where to mount it.',
     category: 'Patient experience',
     date: '2026-12-08',
     cover: 'queue',
@@ -143,6 +148,8 @@ const POSTS_DATA: Post[] = [
     slug: 'appointment-reminders-no-shows',
     title: 'Cut no-shows with simple appointment reminders',
     excerpt: 'When to send them, what to say, and why a one-tap reschedule matters.',
+    description:
+      'Reduce missed appointments at your clinic: when to send reminders, what to write in them, and how a one-tap reschedule helps you refill the slot.',
     category: 'Patient experience',
     date: '2026-12-02',
     cover: 'remind',
@@ -178,6 +185,8 @@ const POSTS_DATA: Post[] = [
     slug: 'whats-new-december-2026',
     title: 'What’s new in AarogyaBuddy: December 2026',
     excerpt: 'Faster check-in, printable prescriptions and a refreshed queue display.',
+    description:
+      'New in AarogyaBuddy for December 2026: two-tap check-in for returning patients, prescriptions on your letterhead and a clearer waiting-room display.',
     category: 'Product updates',
     date: '2026-12-01',
     cover: 'product',
@@ -206,6 +215,8 @@ const POSTS_DATA: Post[] = [
     slug: 'gst-on-clinic-services',
     title: 'GST on clinic services: a plain-English guide',
     excerpt: 'Which services are usually exempt, when GST can apply and what to check with your accountant.',
+    description:
+      'Is GST charged on clinic services in India? See which healthcare services are usually exempt, where GST can apply and what to show on your invoices.',
     category: 'Billing & GST',
     date: '2026-11-26',
     cover: 'bill',
@@ -248,6 +259,8 @@ const POSTS_DATA: Post[] = [
     slug: 'patient-records-safety-checklist',
     title: 'Keeping patient records safe: a checklist for small clinics',
     excerpt: 'Practical steps, from staff logins to backups, that protect your patients’ data.',
+    description:
+      'A patient data safety checklist for small clinics: separate staff logins, role-based access, secure devices, and backups you have actually tested.',
     category: 'Data & privacy',
     date: '2026-11-19',
     cover: 'privacy',
@@ -288,6 +301,8 @@ const POSTS_DATA: Post[] = [
     slug: 'paper-registers-to-digital-records',
     title: 'Moving from paper registers to digital records',
     excerpt: 'A step-by-step plan to switch without disrupting a single day of OPD.',
+    description:
+      'How to move your clinic from paper registers to digital patient records in stages: new patients first, then returning ones, without disrupting OPD.',
     category: 'Clinic operations',
     date: '2026-11-12',
     cover: 'digital',

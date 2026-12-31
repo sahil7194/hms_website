@@ -146,7 +146,7 @@ export default function LandingPage() {
           </div>
 
           <div data-reveal="2" className="overflow-hidden rounded-[28px] border border-border bg-bg">
-            <div className="overflow-x-auto" data-journey-stage>
+            <div className="overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary" role="group" aria-label="Patient journey" data-journey-stage>
               <svg viewBox="0 0 1200 420" className="block w-full min-w-[720px]" role="img"
                 aria-label="Animated illustration: a patient books an appointment on a phone, waits until their token is called, sees the doctor, and pays at the counter">
                 <defs>
