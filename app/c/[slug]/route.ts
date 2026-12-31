@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { postToBackend } from '@/lib/backend';
-import { CAMPAIGN_COOKIE, CAMPAIGN_COOKIE_OPTIONS, type CampaignVisit, isRobot } from '@/lib/campaign';
+import { CAMPAIGN_COOKIE, campaignCookieOptions, type CampaignVisit, isRobot } from '@/lib/campaign';
 
 interface LinkTarget {
   path: string;
@@ -33,8 +33,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     source: target.utm_source ?? undefined,
     medium: target.utm_medium ?? undefined,
     campaign: target.utm_campaign ?? undefined,
+    term: target.utm_term ?? undefined,
+    content: target.utm_content ?? undefined,
+    landingPage: target.path,
   };
-  response.cookies.set(CAMPAIGN_COOKIE, JSON.stringify(visit), CAMPAIGN_COOKIE_OPTIONS);
+  response.cookies.set(CAMPAIGN_COOKIE, JSON.stringify(visit), campaignCookieOptions(request));
   return response;
 }
 

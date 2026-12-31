@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import { Icon } from '@/components/icon';
 import { SectionHeading } from '@/components/site/section-heading';
+import { choosePlanUsers, useChosenPlanUsers } from '@/lib/chosen-plan';
 import {
   DEFAULT_USERS,
   MAX_USERS,
@@ -23,8 +23,9 @@ const TICKS = ['1', '3', '5', '7', '9', '11', '13', `${SLIDER_MAX}+`];
 
 /** The users slider and the plan cards share one user count, so both live in this client component. */
 export function PricingCalculator() {
-  const [users, setUsersRaw] = useState(DEFAULT_USERS);
-  const setUsers = (n: number) => setUsersRaw(clampUsers(n));
+  // Nothing counts as chosen until the visitor changes the count, picks a plan or presses "Get started".
+  const users = useChosenPlanUsers() ?? DEFAULT_USERS;
+  const setUsers = (n: number) => choosePlanUsers(clampUsers(n));
 
   const plan = planFor(users);
   const total = totalFor(users);
@@ -127,7 +128,7 @@ export function PricingCalculator() {
                 </div>
               </dl>
               {hint && <p className="rounded-[10px] bg-sun/15 px-3 py-2.5 text-sm text-amber-200">{hint}</p>}
-              <Link href="/contact" className="btn-pill mt-auto h-[52px] bg-sun text-base text-navy hover:bg-amber-300">
+              <Link href="/contact" onClick={() => setUsers(users)} className="btn-pill mt-auto h-[52px] bg-sun text-base text-navy hover:bg-amber-300">
                 Get started with {plan.name} <Icon name="arrowRight" />
               </Link>
               <p className="text-[13px] text-navy-soft">Prices in ₹, billed monthly. Applicable taxes extra.</p>

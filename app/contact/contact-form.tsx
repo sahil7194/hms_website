@@ -13,6 +13,8 @@ import {
   TOPICS,
   validateContact,
 } from '@/lib/contact';
+import { choosePlanUsers, useChosenPlanUsers } from '@/lib/chosen-plan';
+import { planFor, totalFor } from '@/lib/content/pricing';
 import { RECAPTCHA_ENABLED, RECAPTCHA_REQUIRED, RecaptchaCheckbox, type RecaptchaHandle } from '@/components/recaptcha-checkbox';
 import { submitContact } from './actions';
 
@@ -32,6 +34,8 @@ export function ContactForm() {
   /** First name of the sender once the message is accepted. */
   const [sent, setSent] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  /** Users picked on the pricing page, or null. */
+  const planUsers = useChosenPlanUsers();
 
   const clientErrors = validateContact(values);
   /** Like the Angular form: a field shows its error once touched; server messages win. */
@@ -83,10 +87,12 @@ export function ContactForm() {
     }
     setFormError(null);
     startTransition(async () => {
-      const result = await submitContact(values, captcha);
+      const result = await submitContact(values, captcha, planUsers);
       captchaRef.current?.reset(); // a token can be checked only once
-      if (result.ok) setSent(result.firstName);
-      else {
+      if (result.ok) {
+        choosePlanUsers(null);
+        setSent(result.firstName);
+      } else {
         setServerErrors(result.errors);
         setFormError(result.formError ?? null);
         setTouched(ALL_TOUCHED);
@@ -126,6 +132,22 @@ export function ContactForm() {
         <h2 className="mb-1 font-display text-2xl font-semibold text-navy">Send us a message</h2>
         <p className="text-[15px] text-slate-600">All fields are required.</p>
       </div>
+      {planUsers !== null && (
+        <div className="flex items-center gap-3 rounded-xl border border-primary bg-primary-soft py-1.5 pr-1.5 pl-4 sm:col-span-2">
+          <p className="min-w-0 flex-1 text-sm text-navy">
+            <span className="font-semibold">{planFor(planUsers).name} plan</span> · {planUsers} {planUsers === 1 ? 'user' : 'users'} · ₹
+            {totalFor(planUsers)} / month
+          </p>
+          <button
+            type="button"
+            aria-label="Remove the selected plan"
+            onClick={() => choosePlanUsers(null)}
+            className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-primary-ink hover:underline"
+          >
+            Remove
+          </button>
+        </div>
+      )}
       <div>
         <label htmlFor="c-name" className="label">
           Full name
