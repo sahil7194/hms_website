@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 import { ReadingProgress, ShareButtons, TableOfContents } from '@/components/blog/article-client';
 import { BlogCover, COVER_ALT } from '@/components/blog/blog-cover';
 import { Byline, CategoryTag, PostCard } from '@/components/blog/post-parts';
@@ -13,6 +12,13 @@ import { type Block, getPost, POSTS, type Post, relatedPosts, tocOf, wordCount }
 import { pageMetadata } from '@/lib/metadata';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
+/**
+ * Articles are served whole, never streamed into a placeholder. Streaming leaves the text in a hidden block that a script
+ * moves into place, which crawlers that run no scripts miss, and answers 200 instead of 404 for an unknown slug.
+ */
+export const instant = false;
+export const ensureStatic = 'navigation';
+
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
 }
@@ -20,8 +26,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  const title = post.title.includes(SITE_NAME) ? post.title : `${post.title} – ${SITE_NAME}`;
-  const base = pageMetadata(title, `/blog/${post.slug}`, post.excerpt);
+  // Google cuts titles at about 60 characters: long ones go without the site name, which it shows above the result anyway.
+  const branded = `${post.title} – ${SITE_NAME}`;
+  const title = post.title.includes(SITE_NAME) || branded.length > 65 ? post.title : branded;
+  const base = pageMetadata(title, `/blog/${post.slug}`, post.excerpt, { ownImage: true });
   return {
     ...base,
     openGraph: { ...base.openGraph, type: 'article', publishedTime: post.date, section: post.category, tags: post.tags },
@@ -139,7 +147,7 @@ function ArticleBody({ post }: { post: Post }) {
   );
 }
 
-/** Everything that depends on the URL's slug; streamed inside Suspense so the page shell can be shared. */
+/** Everything that depends on the URL's slug. */
 async function PostContent({ params }: { params: PageProps<'/blog/[slug]'>['params'] }) {
   const post = getPost((await params).slug);
   if (!post) notFound();
@@ -157,7 +165,7 @@ async function PostContent({ params }: { params: PageProps<'/blog/[slug]'>['para
     wordCount: wordCount(post),
     author: { '@type': 'Organization', name: `${SITE_NAME} team`, url: `${SITE_URL}/about` },
     publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` } },
-    image: `${SITE_URL}/og-image.png`,
+    image: `${url}/opengraph-image`,
     mainEntityOfPage: url,
   };
   // The path Google shows above the result: Home › Blog › article.
@@ -292,35 +300,10 @@ async function PostContent({ params }: { params: PageProps<'/blog/[slug]'>['para
   );
 }
 
-/** Placeholder with the post's layout, shown only while a client navigation streams the article in. */
-function PostSkeleton() {
-  const line = 'h-4 rounded-full bg-border/70';
-  return (
-    <div aria-hidden="true" className="animate-pulse">
-      <div className="bg-bg px-5 pt-8 pb-[120px] md:px-6 md:pt-12 md:pb-[190px]">
-        <div className="mx-auto flex max-w-[820px] flex-col items-start gap-4 md:items-center">
-          <div className="h-4 w-40 rounded-full bg-border" />
-          <div className="h-9 w-full max-w-[640px] rounded-xl bg-border md:h-12" />
-          <div className="h-9 w-2/3 max-w-[480px] rounded-xl bg-border md:h-12" />
-          <div className={`${line} w-full max-w-[600px]`} />
-        </div>
-      </div>
-      <div className="relative mx-auto -mt-[100px] max-w-[1100px] px-5 md:-mt-[150px] md:px-6">
-        <div className="h-[210px] rounded-[18px] bg-mint-pale sm:h-[320px] md:h-[440px] md:rounded-[28px]" />
-      </div>
-      <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-5 pt-10 md:px-6">
-        {[100, 95, 98, 70, 0, 92, 96, 60].map((w, i) => (w ? <div key={i} className={line} style={{ width: `min(${w}%, ${w * 7.2}px)` }} /> : <div key={i} className="h-6" />))}
-      </div>
-    </div>
-  );
-}
-
 export default function BlogPostPage({ params }: PageProps<'/blog/[slug]'>) {
   return (
     <>
-      <Suspense fallback={<PostSkeleton />}>
-        <PostContent params={params} />
-      </Suspense>
+      <PostContent params={params} />
       <div className="mx-auto max-w-[1100px] px-5 pt-10 pb-16 md:px-6 md:pt-14 md:pb-24">
         <section aria-labelledby="cta-title" className="relative flex flex-wrap items-center justify-between gap-5 overflow-clip rounded-3xl bg-navy px-[22px] py-[26px] md:px-10 md:py-9">
           <svg aria-hidden="true" viewBox="0 0 420 420" className="pointer-events-none absolute -top-[110px] -right-[90px] size-[260px]">
