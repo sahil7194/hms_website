@@ -60,7 +60,7 @@ export const DEFAULT_USERS = 3;
 export const FAQ = [
   { q: 'Who counts as a user?', a: 'Anyone with their own login — doctors, receptionists, nurses and admins. Patients never count.' },
   { q: 'What if my team grows?', a: 'Add users any time. Your plan moves up automatically at 2 and 5 users, and the per-user price drops.' },
-  { q: 'Are taxes included?', a: 'No. Users are responsible for applicable taxes and charges; these are shown before purchase.' },
+  { q: 'Are taxes included?', a: 'No. Users are responsible for applicable taxes and charges; these are shown before purchase. See also [what clinic software costs in India](/clinic-software-price-india).' },
   {
     q: 'How do refunds and cancellations work?',
     a: 'Refunds, cancellations and renewals follow the commercial terms of your subscription or service agreement.',

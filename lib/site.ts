@@ -47,6 +47,8 @@ export interface SitePage {
 export const SITE_PAGES: SitePage[] = [
   { href: '/', label: 'Home', description: 'One connected platform for clinics and hospitals.', updated: '2026-12-30' },
   { href: '/pricing', label: 'Pricing', description: 'Plans and a price calculator for your team size.', updated: '2026-12-30' },
+  { href: '/clinic-queue-management-software', label: 'Clinic queue management', description: 'Tokens, a live queue and a waiting-room TV display.', updated: '2026-12-31' },
+  { href: '/clinic-software-price-india', label: 'Clinic software prices in India', description: 'What vendors publish, and what the total really includes.', updated: '2026-12-31' },
   { href: '/about', label: 'About us', description: 'Who we are and why we build AarogyaBuddy.', updated: '2026-12-30' },
   // Back in the sitemap once the offer in lib/content/waitlist.ts is final.
   { href: '/waitlist', label: 'Join the waitlist', description: 'Reserve the founding clinic offer before launch.', hideFromSearchSitemap: true },

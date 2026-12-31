@@ -28,6 +28,8 @@ export function SiteFooter() {
         </nav>
         <nav aria-label="Resources" className="flex flex-[1_1_160px] flex-col items-start gap-2.5 max-md:gap-0">
           <p className="mb-1 font-semibold text-white">Resources</p>
+          <Link href="/clinic-queue-management-software" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">Clinic queue management</Link>
+          <Link href="/clinic-software-price-india" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">Clinic software prices</Link>
           <Link href="/blog" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">Blog</Link>
           <Link href="/site-map" className="inline-flex items-center transition-colors hover:text-white max-md:min-h-11">Sitemap</Link>
         </nav>
