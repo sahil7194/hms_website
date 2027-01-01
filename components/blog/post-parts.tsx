@@ -35,7 +35,7 @@ export function Byline({ post, size = 36 }: { post: Post; size?: number }) {
         <Logo size={Math.round(size * 0.5)} wordmark={false} />
       </span>
       <div>
-        <p className="text-sm font-semibold text-navy">AarogyaBuddy team</p>
+        <p className="text-sm font-semibold text-navy">ArogyaBuddy team</p>
         <PostMeta post={post} />
       </div>
     </div>

@@ -5,9 +5,9 @@ import { SectionHeading } from '@/components/site/section-heading';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata(
-  'About us: healthcare software made simple – AarogyaBuddy',
+  'About us: healthcare software made simple – ArogyaBuddy',
   '/about',
-  'Why we build AarogyaBuddy: easy-to-use software that helps hospitals, clinics and doctors organise patients, appointments, staff and medical records.',
+  'Why we build ArogyaBuddy: easy-to-use software that helps hospitals, clinics and doctors organise patients, appointments, staff and medical records.',
 );
 
 interface Point {
@@ -47,7 +47,7 @@ export default function AboutPage() {
         lead="Healthcare is an important part of everyone’s life, but managing the everyday processes around it can often be complicated."
       >
         <p className="mt-7 max-w-[640px] text-lg text-slate-600">
-          At AarogyaBuddy, we believe technology can make these processes simpler and more organised. Our aim is to bring hospitals,
+          At ArogyaBuddy, we believe technology can make these processes simpler and more organised. Our aim is to bring hospitals,
           doctors and patients closer through a connected healthcare platform.
         </p>
       </PageHero>
@@ -83,7 +83,7 @@ export default function AboutPage() {
             className="mb-14 max-w-[820px]"
             eyebrow="What we do"
             title="A digital platform for everyday healthcare work."
-            lead="We are building AarogyaBuddy to support providers from patient registration and appointment scheduling to doctor management and digital patient records."
+            lead="We are building ArogyaBuddy to support providers from patient registration and appointment scheduling to doctor management and digital patient records."
           />
           <ul className="grid border-y border-border/70 sm:grid-cols-2 lg:grid-cols-4">
             {WHAT_WE_DO.map((w) => (

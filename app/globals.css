@@ -11,7 +11,7 @@
 @theme {
   /* 1440px: wide enough for the 3D hero beside the product demo. */
   --breakpoint-hd: 90rem;
-  /* AarogyaBuddy brand kit: Teal #087F8C, Navy #173B57, Mint #D9F2ED, Yellow #F4B942, Off-white #F7FAFC, Slate #344054 */
+  /* ArogyaBuddy brand kit: Teal #087F8C, Navy #173B57, Mint #D9F2ED, Yellow #F4B942, Off-white #F7FAFC, Slate #344054 */
   --color-bg: #f7fafc;
   --color-surface: #ffffff;
   --color-border: #e4e7ec;
@@ -30,6 +30,9 @@
   --color-navy-muted: #5b7488;
   --color-navy-soft: #9fb4c7;
   --color-brand-light: #19a99a;
+  /* Only for the logo artwork. */
+  --color-logo-navy: #022f50;
+  --color-logo-teal: #02a799;
   --color-mint-on-dark: #9fe3d6;
   --color-sun: #f4b942;
   --color-slate: #344054;

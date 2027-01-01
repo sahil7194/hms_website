@@ -258,7 +258,7 @@ async function PostContent({ params }: { params: PageProps<'/blog/[slug]'>['para
             </div>
             <div className="flex flex-col gap-2.5 rounded-[18px] bg-mint-pale p-5">
               <Icon name="queue" size={32} stroke={2} className="text-primary" />
-              <p className="font-display text-base leading-snug font-semibold text-navy">See AarogyaBuddy in your clinic</p>
+              <p className="font-display text-base leading-snug font-semibold text-navy">See ArogyaBuddy in your clinic</p>
               <Link href="/contact" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover">
                 Book a demo <Icon name="arrowRight" size={14} />
               </Link>
@@ -274,7 +274,7 @@ async function PostContent({ params }: { params: PageProps<'/blog/[slug]'>['para
           </span>
           <div>
             <p className="text-[13px] text-muted">Written by</p>
-            <p className="mt-0.5 font-display text-lg font-semibold text-navy">AarogyaBuddy team</p>
+            <p className="mt-0.5 font-display text-lg font-semibold text-navy">ArogyaBuddy team</p>
             <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
               We build software for clinics and hospitals, and write about what we learn from the front desks and doctors who use it.
             </p>

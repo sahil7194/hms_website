@@ -7,9 +7,9 @@ import { pageMetadata } from '@/lib/metadata';
 import { CONTACT_EMAIL } from '@/lib/site';
 
 export const metadata = pageMetadata(
-  'Privacy policy – AarogyaBuddy',
+  'Privacy policy – ArogyaBuddy',
   '/privacy',
-  'How AarogyaBuddy collects, uses, stores and protects personal and medical information, who can see it, and how to access, correct or delete yours.',
+  'How ArogyaBuddy collects, uses, stores and protects personal and medical information, who can see it, and how to access, correct or delete yours.',
 );
 
 const KEY_POINTS: { icon: IconName; title: string; text: string }[] = [
@@ -38,7 +38,7 @@ function Block({ block: b }: { block: PolicyBlock }) {
     case 'contact':
       return (
         <dl className="grid gap-x-4 gap-y-1.5 rounded-xl bg-primary-soft p-5 text-navy sm:grid-cols-[auto_1fr]">
-          <dt className="font-semibold sm:col-span-2">AarogyaBuddy</dt>
+          <dt className="font-semibold sm:col-span-2">ArogyaBuddy</dt>
           {b.items.map((it, i) => (
             <Fragment key={i}>
               <dt className="text-primary-ink">{it.label}</dt>

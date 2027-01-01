@@ -37,8 +37,8 @@ export function SiteHeader() {
       className={`sticky top-0 z-30 border-b border-border/70 bg-white/90 backdrop-blur transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_30px_-18px_rgba(23,59,87,0.35)]' : ''}`}
     >
       <div className="mx-auto flex max-w-[1200px] items-center gap-6 px-6 py-3.5">
-        <Link href="/" aria-label="AarogyaBuddy home" onClick={close}>
-          <Logo size={32} />
+        <Link href="/" aria-label="ArogyaBuddy home" onClick={close}>
+          <Logo size={40} />
         </Link>
 
         <nav aria-label="Main" className="hidden flex-1 justify-center gap-8 text-[15px] font-medium md:flex">

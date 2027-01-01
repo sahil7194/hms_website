@@ -6,9 +6,9 @@ import { pageMetadata } from '@/lib/metadata';
 import { WaitlistForm } from './waitlist-form';
 
 export const metadata = pageMetadata(
-  'Join the waitlist – AarogyaBuddy',
+  'Join the waitlist – ArogyaBuddy',
   '/waitlist',
-  'Join the AarogyaBuddy waitlist to lock in the founding clinic offer and get early access to our clinic management software before launch.',
+  'Join the ArogyaBuddy waitlist to lock in the founding clinic offer and get early access to our clinic management software before launch.',
 );
 
 const AVATARS = [
@@ -174,7 +174,7 @@ export default function WaitlistPage() {
               Founding clinics offer · limited spots
             </span>
             <h1 className="font-display text-[36px] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-navy md:text-[56px] md:leading-[1.06]">
-              Be first in line for <span className="text-primary">AarogyaBuddy.</span>
+              Be first in line for <span className="text-primary">ArogyaBuddy.</span>
             </h1>
             <p className="max-w-[520px] text-base leading-relaxed text-pretty text-muted md:text-lg">
               We’re opening to clinics and hospitals in batches. Join the waitlist today and lock in our founding offer before we launch.

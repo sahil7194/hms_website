@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ImageResponse } from 'next/og';
 import { getPost, POSTS } from '@/lib/content/blog';
 
-export const alt = 'AarogyaBuddy blog article';
+export const alt = 'ArogyaBuddy blog article';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

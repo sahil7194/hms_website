@@ -1,4 +1,4 @@
-// Calls to the AarogyaBuddy backend. Import only from server code: it reads WEBSITE_API_KEY.
+// Calls to the ArogyaBuddy backend. Import only from server code: it reads WEBSITE_API_KEY.
 
 /**
  * POSTs to ${BACKEND_API_URL}/website/… with the shared key. Returns null when the backend is not

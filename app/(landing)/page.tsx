@@ -27,12 +27,12 @@ import { LandingMotion } from './landing-motion';
 import './landing.css';
 
 export const metadata = pageMetadata(
-  'AarogyaBuddy – Clinic & Hospital Management Software',
+  'ArogyaBuddy – Clinic & Hospital Management Software',
   '/',
   'Run your clinic or hospital from one place: appointments, patient records, live queue, prescriptions and billing, shared by front desk and doctors.',
 );
 
-/** Tells search engines the site's name and logo, and who runs it. The alternate name is the spelling used in our domain. */
+/** Tells search engines the site's name and logo, and who runs it. The alternate name is our earlier spelling, which people may still search for. */
 const SITE_LD = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -40,7 +40,7 @@ const SITE_LD = {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      alternateName: 'ArogyaBuddy',
+      alternateName: 'AarogyaBuddy',
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/icon-512.png`,
       description: SITE_DESCRIPTION,
@@ -50,7 +50,7 @@ const SITE_LD = {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       name: SITE_NAME,
-      alternateName: 'ArogyaBuddy',
+      alternateName: 'AarogyaBuddy',
       url: `${SITE_URL}/`,
       inLanguage: 'en-IN',
       publisher: { '@id': `${SITE_URL}/#organization` },
@@ -587,7 +587,7 @@ export default function LandingPage() {
             <strong className="text-navy">Demo booked · Tue 11:00</strong>
           </div>
           <div className="relative max-w-[620px]">
-            <SectionHeading title="Ready to make your clinic run simpler?" lead="See AarogyaBuddy with your own workflow in a short walkthrough." dark />
+            <SectionHeading title="Ready to make your clinic run simpler?" lead="See ArogyaBuddy with your own workflow in a short walkthrough." dark />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="sheen lift btn-pill h-[54px] bg-sun px-7 text-base text-navy hover:bg-amber-300">Book a free demo <Icon name="arrowRight" /></Link>
               <Link href="/pricing" className="btn-pill h-[54px] border border-white/30 px-7 text-base text-white hover:bg-white/10">See pricing</Link>

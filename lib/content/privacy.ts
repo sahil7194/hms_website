@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL } from '@/lib/site';
 
-/** Privacy policy text, from the AarogyaBuddy content document. */
+/** Privacy policy text, from the ArogyaBuddy content document. */
 export type PolicyBlock =
   | { kind: 'p' | 'h'; text: string }
   | { kind: 'ul' | 'contact'; items: { label?: string; text: string }[] };
@@ -17,17 +17,17 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
   {
     title: "Introduction",
     blocks: [
-      { kind: 'p', text: "At AarogyaBuddy, we understand that personal information, especially medical information, is private and deserves careful handling." },
-      { kind: 'p', text: "This Privacy Policy explains how AarogyaBuddy collects, uses, stores and shares information when you visit our website, use our platform or interact with our services." },
+      { kind: 'p', text: "At ArogyaBuddy, we understand that personal information, especially medical information, is private and deserves careful handling." },
+      { kind: 'p', text: "This Privacy Policy explains how ArogyaBuddy collects, uses, stores and shares information when you visit our website, use our platform or interact with our services." },
       { kind: 'p', text: "Our aim is to make healthcare management simpler while treating the information entrusted to us with care and responsibility." },
-      { kind: 'p', text: "In this policy, \"we\", \"us\" and \"our\" refer to AarogyaBuddy." },
+      { kind: 'p', text: "In this policy, \"we\", \"us\" and \"our\" refer to ArogyaBuddy." },
       { kind: 'p', text: "By using our website or platform, you acknowledge that you have read this Privacy Policy." },
     ],
   },
   {
     title: "Information We Collect",
     blocks: [
-      { kind: 'p', text: "Depending on how you use AarogyaBuddy, we may collect the following categories of information." },
+      { kind: 'p', text: "Depending on how you use ArogyaBuddy, we may collect the following categories of information." },
       { kind: 'h', text: "A. Personal Information" },
       { kind: 'ul', items: [
         { text: "Full name" },
@@ -70,7 +70,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
   {
     title: "How We Use Your Information",
     blocks: [
-      { kind: 'p', text: "Information collected through AarogyaBuddy may be used for the following purposes:" },
+      { kind: 'p', text: "Information collected through ArogyaBuddy may be used for the following purposes:" },
       { kind: 'ul', items: [
         { text: "Creating and managing user accounts." },
         { text: "Registering patients on the platform." },
@@ -89,11 +89,11 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
   {
     title: "How Patient Information Is Managed",
     blocks: [
-      { kind: 'p', text: "AarogyaBuddy provides technology tools that help hospitals, clinics and doctors manage patient information and their everyday administrative activities." },
+      { kind: 'p', text: "ArogyaBuddy provides technology tools that help hospitals, clinics and doctors manage patient information and their everyday administrative activities." },
       { kind: 'p', text: "When a hospital or clinic uses our platform, it may collect and enter patient information into the system." },
       { kind: 'p', text: "The healthcare provider is generally responsible for determining why patient information is collected and ensuring that it has the necessary authority, notices and permissions to use that information." },
-      { kind: 'p', text: "AarogyaBuddy may process this information on behalf of the healthcare provider to operate and maintain the platform, in accordance with the applicable service agreement and law." },
-      { kind: 'p', text: "Where AarogyaBuddy collects information directly from patients through its own services, we will explain the relevant purpose and applicable terms at the point of collection." },
+      { kind: 'p', text: "ArogyaBuddy may process this information on behalf of the healthcare provider to operate and maintain the platform, in accordance with the applicable service agreement and law." },
+      { kind: 'p', text: "Where ArogyaBuddy collects information directly from patients through its own services, we will explain the relevant purpose and applicable terms at the point of collection." },
     ],
   },
   {
@@ -113,7 +113,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
   {
     title: "Data Storage and Security",
     blocks: [
-      { kind: 'p', text: "We take reasonable technical, organisational and operational measures to protect information handled through AarogyaBuddy." },
+      { kind: 'p', text: "We take reasonable technical, organisational and operational measures to protect information handled through ArogyaBuddy." },
       { kind: 'p', text: "Depending on the services and systems implemented, these measures may include:" },
       { kind: 'ul', items: [
         { text: "Password-protected accounts and authentication." },
@@ -149,7 +149,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
         { text: "Withdrawal of consent where processing is based on consent." },
         { text: "Assistance with privacy-related complaints." },
       ] },
-      { kind: 'p', text: "If your medical records are maintained by a hospital or clinic through AarogyaBuddy, you may need to contact that healthcare provider for requests relating to those records." },
+      { kind: 'p', text: "If your medical records are maintained by a hospital or clinic through ArogyaBuddy, you may need to contact that healthcare provider for requests relating to those records." },
       { kind: 'p', text: "You can also contact us using the details provided in this policy." },
       { kind: 'p', text: "We will review and respond to requests in accordance with applicable law." },
     ],
@@ -176,14 +176,14 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     blocks: [
       { kind: 'p', text: "Our website or platform may contain links to third-party websites or services." },
       { kind: 'p', text: "These services operate independently and may have their own privacy policies and practices." },
-      { kind: 'p', text: "AarogyaBuddy is not responsible for the privacy practices of external websites that we do not operate or control." },
+      { kind: 'p', text: "ArogyaBuddy is not responsible for the privacy practices of external websites that we do not operate or control." },
       { kind: 'p', text: "Users are encouraged to review the privacy policies of those services before sharing their information." },
     ],
   },
   {
     title: "Medical and Healthcare Information Disclaimer",
     blocks: [
-      { kind: 'p', text: "AarogyaBuddy is a healthcare technology platform designed to support healthcare administration and information management." },
+      { kind: 'p', text: "ArogyaBuddy is a healthcare technology platform designed to support healthcare administration and information management." },
       { kind: 'p', text: "The platform does not replace professional medical advice, diagnosis, treatment or consultation." },
       { kind: 'p', text: "Medical decisions remain the responsibility of qualified healthcare professionals." },
     ],

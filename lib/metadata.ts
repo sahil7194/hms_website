@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { keywordsFor } from './keywords';
 import { SITE_NAME } from './site';
 
-/** Social preview: the brand kit's horizontal logo (with slogan) centred on white, 1200 × 630. */
+/** Social preview: the horizontal logo (with slogan) centred on white, 1200 × 630. */
 const OG_IMAGE = { url: '/og-image.png', width: 1200, height: 630, alt: `${SITE_NAME} — Your Complete Healthcare Partner.` };
 
 /**

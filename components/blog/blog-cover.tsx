@@ -213,7 +213,7 @@ export const COVER_ALT: Record<CoverKind, string> = {
   bill: 'Clinic invoice with a GST line and a rupee coin',
   privacy: 'Shield with a padlock protecting patient records',
   digital: 'Paper register turning into a digital patient record',
-  product: 'AarogyaBuddy dashboard with a “New” badge',
+  product: 'ArogyaBuddy dashboard with a “New” badge',
 };
 
 interface BlogCoverProps {

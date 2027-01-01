@@ -1,8 +1,8 @@
 /** Site-wide constants and environment-derived URLs. */
 
-export const SITE_NAME = 'AarogyaBuddy';
+export const SITE_NAME = 'ArogyaBuddy';
 export const SITE_DESCRIPTION =
-  'AarogyaBuddy – one connected platform to manage patient records, appointments, doctors and everyday healthcare operations.';
+  'ArogyaBuddy – one connected platform to manage patient records, appointments, doctors and everyday healthcare operations.';
 /** The one public contact address, for every purpose: enquiries, support and privacy requests. */
 export const CONTACT_EMAIL = 'info@arogyabuddy.in';
 export const THEME_COLOR = '#173B57';
@@ -13,7 +13,7 @@ export const THEME_COLOR = '#173B57';
  */
 export const SITE_URL = 'https://www.arogyabuddy.in';
 
-/** The AarogyaBuddy app (a separate deployment). Used when no NEXT_PUBLIC_APP_URL is set at build time. */
+/** The ArogyaBuddy app (a separate deployment). Used when no NEXT_PUBLIC_APP_URL is set at build time. */
 const DEFAULT_APP_URL = 'https://app.arogyabuddy.in';
 
 /**
@@ -49,7 +49,7 @@ export const SITE_PAGES: SitePage[] = [
   { href: '/pricing', label: 'Pricing', description: 'Plans and a price calculator for your team size.', updated: '2026-12-30' },
   { href: '/clinic-queue-management-software', label: 'Clinic queue management', description: 'Tokens, a live queue and a waiting-room TV display.', updated: '2026-12-31' },
   { href: '/clinic-software-price-india', label: 'Clinic software prices in India', description: 'What vendors publish, and what the total really includes.', updated: '2026-12-31' },
-  { href: '/about', label: 'About us', description: 'Who we are and why we build AarogyaBuddy.', updated: '2026-12-30' },
+  { href: '/about', label: 'About us', description: 'Who we are and why we build ArogyaBuddy.', updated: '2026-12-30' },
   // Back in the sitemap once the offer in lib/content/waitlist.ts is final.
   { href: '/waitlist', label: 'Join the waitlist', description: 'Reserve the founding clinic offer before launch.', hideFromSearchSitemap: true },
   { href: '/blog', label: 'Blog', description: 'Guides on clinic operations, patients, billing and data safety.' },

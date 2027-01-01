@@ -1,6 +1,6 @@
 /**
  * Blog articles, written as typed blocks so the post page can lay out tips, checklists and charts consistently.
- * These are launch drafts by the AarogyaBuddy team; review before publishing (the GST guide especially).
+ * These are launch drafts by the ArogyaBuddy team; review before publishing (the GST guide especially).
  */
 
 export const CATEGORIES = ['Clinic operations', 'Patient experience', 'Billing & GST', 'Data & privacy', 'Product updates'] as const;
@@ -183,16 +183,16 @@ const POSTS_DATA: Post[] = [
   },
   {
     slug: 'whats-new-december-2026',
-    title: 'What’s new in AarogyaBuddy: December 2026',
+    title: 'What’s new in ArogyaBuddy: December 2026',
     excerpt: 'Faster check-in, printable prescriptions and a refreshed queue display.',
     description:
-      'New in AarogyaBuddy for December 2026: two-tap check-in for returning patients, prescriptions on your letterhead and a clearer waiting-room display.',
+      'New in ArogyaBuddy for December 2026: two-tap check-in for returning patients, prescriptions on your letterhead and a clearer waiting-room display.',
     category: 'Product updates',
     date: '2026-12-01',
     cover: 'product',
     tags: ['Product updates'],
     body: [
-      { type: 'p', text: 'Here is what changed this month, based on feedback from the clinics using AarogyaBuddy every day.' },
+      { type: 'p', text: 'Here is what changed this month, based on feedback from the clinics using ArogyaBuddy every day.' },
       { type: 'h2', id: 'check-in', text: 'Faster check-in' },
       {
         type: 'p',

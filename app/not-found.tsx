@@ -5,7 +5,7 @@ import { LOGO_MARK } from '@/components/logo';
 import { RedirectCountdown } from '@/components/site/redirect-countdown';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Page not found – AarogyaBuddy' },
+  title: { absolute: 'Page not found – ArogyaBuddy' },
   robots: { index: false },
 };
 
@@ -31,9 +31,9 @@ function LostIllustration() {
       </text>
       <circle cx="280" cy="122" r="66" className="fill-white stroke-primary-soft" strokeWidth="10" />
       <svg x="232" y="83" width="96" height="79" viewBox={LOGO_MARK.viewBox}>
-        <path d={LOGO_MARK.body} className="fill-navy" />
+        <path d={LOGO_MARK.body} className="fill-logo-navy" />
         <path d={LOGO_MARK.cross} className="fill-white" />
-        <path d={LOGO_MARK.arc} fill="none" className="stroke-primary" strokeWidth={LOGO_MARK.arcWidth} />
+        <path d={LOGO_MARK.arc} className="fill-logo-teal" />
       </svg>
       <ellipse cx="280" cy="408" rx="236" ry="18" className="fill-mint-shadow" />
       <path

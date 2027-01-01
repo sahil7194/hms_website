@@ -15,7 +15,7 @@ export function SiteFooter() {
     <footer className="bg-navy-deep text-[15px] text-navy-soft">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-12 px-6 pt-16 pb-8">
         <div className="min-w-0 flex-[2_1_300px]">
-          <Logo tone="dark" size={32} />
+          <Logo tone="dark" size={40} />
           <p className="mt-3.5 max-w-xs">Your Complete Healthcare Partner.</p>
           <a href={`mailto:${CONTACT_EMAIL}`} className="mt-2.5 inline-flex items-center transition-colors hover:text-white max-md:min-h-11">{CONTACT_EMAIL}</a>
         </div>
@@ -39,7 +39,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="mx-auto max-w-[1200px] border-t border-white/10 px-6 pt-5 pb-8 text-sm">
-        © <CopyrightYear /> AarogyaBuddy. All rights reserved.
+        © <CopyrightYear /> ArogyaBuddy. All rights reserved.
       </div>
     </footer>
   );

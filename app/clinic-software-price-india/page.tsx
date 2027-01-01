@@ -48,7 +48,7 @@ const FAQ: Faq[] = [
     a: `Among the vendors we checked, published prices work out to roughly ₹500 to ₹2,500 a month. Some of those are per user and some are per clinic, so the total depends on your team size. Many other vendors only give a price on request.`,
   },
   {
-    q: 'What does AarogyaBuddy cost?',
+    q: 'What does ArogyaBuddy cost?',
     a: `₹${STARTER.rate} a month for a single doctor, then ₹${PLANS[1].rate} per user for 2–4 users and ₹${PLANS[2].rate} per user from 5 users. It is billed monthly, and taxes are extra. Try the [price calculator](/pricing).`,
   },
   {
@@ -162,7 +162,7 @@ export default function PriceGuidePage() {
       <section className="bg-bg">
         <div className="mx-auto flex max-w-[1200px] flex-wrap gap-14 border-x border-dashed border-border px-6 py-24 md:py-[120px]">
           <div className="min-w-0 flex-[1_1_340px]">
-            <SectionHeading eyebrow="Worked examples" title="What AarogyaBuddy costs by team size." lead="Per month, before taxes." />
+            <SectionHeading eyebrow="Worked examples" title="What ArogyaBuddy costs by team size." lead="Per month, before taxes." />
             <Link href="/pricing" className="btn-pill mt-8 bg-navy text-white hover:bg-navy-deep">
               Work out your price <Icon name="arrowRight" />
             </Link>

@@ -6,24 +6,25 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
 /** Brand colours (globals.css tokens) for the WebGL scene. */
-const NAVY = '#173b57';
+const LOGO_NAVY = '#022f50';
+const LOGO_TEAL = '#02a799';
 const TEAL = '#087f8c';
 const BRAND_LIGHT = '#19a99a';
 const SUN = '#f4b942';
 const MINT = '#d9f2ed';
 
 /**
- * Brand-kit mark coordinates (components/logo.tsx, 1024 artboard) recentred on the A, y pointing up,
+ * Logo mark coordinates (LOGO_MARK in components/logo.tsx) recentred on the A, y pointing up,
  * scaled so the mark keeps the size the scene was tuned for.
  */
-const K = 0.76;
-const P = (x: number, y: number) => new THREE.Vector2((x - 523) * K, (515 - y) * K);
+const K = 1.06;
+const P = (x: number, y: number) => new THREE.Vector2((x - 316.5) * K, (370 - y) * K);
 
 function useLogoGeometry() {
   return useMemo(() => {
     // The "A" body: same outline as LOGO_MARK.body.
     const s = new THREE.Shape();
-    const pts: [number, number][] = [[458, 231], [588, 231], [823, 800], [663, 800], [527, 459], [390, 800], [224, 800]];
+    const pts: [number, number][] = [[258, 172], [375, 172], [528.5, 567.5], [402, 567.5], [316.5, 353], [231, 567.5], [104.5, 567.5]];
     pts.forEach(([x, y], i) => (i ? s.lineTo(P(x, y).x, P(x, y).y) : s.moveTo(P(x, y).x, P(x, y).y)));
     s.closePath();
     const body = new THREE.ExtrudeGeometry(s, {
@@ -37,9 +38,9 @@ function useLogoGeometry() {
 
     // The arc (LOGO_MARK.arc) as a tube that bows out in front of the legs, like a ring around the A.
     const v3 = (x: number, y: number, z: number) => new THREE.Vector3(P(x, y).x, P(x, y).y, z);
-    const curve = new THREE.CubicBezierCurve3(v3(184.5, 659, 20), v3(276.5, 479, 118), v3(731.5, 479, 118), v3(823.5, 659, 20));
-    const swoosh = new THREE.TubeGeometry(curve, 96, (54 / 2) * K, 20, false);
-    return { body, swoosh, cross: P(524, 391) };
+    const curve = new THREE.CubicBezierCurve3(v3(90, 482, 20), v3(165, 358, 118), v3(468, 358, 118), v3(543, 482, 20));
+    const swoosh = new THREE.TubeGeometry(curve, 96, (43 / 2) * K, 20, false);
+    return { body, swoosh, cross: P(316.5, 292) };
   }, []);
 }
 
@@ -78,19 +79,19 @@ function LogoMark({ still }: { still: boolean }) {
   return (
     <group ref={group} position={[right, 0.05, 0]} rotation={[0.12, -0.25, 0.04]} scale={0.0024}>
       <mesh geometry={body} castShadow>
-        <meshPhysicalMaterial color={NAVY} roughness={0.32} metalness={0.15} clearcoat={1} clearcoatRoughness={0.18} />
+        <meshPhysicalMaterial color={LOGO_NAVY} roughness={0.32} metalness={0.15} clearcoat={1} clearcoatRoughness={0.18} />
       </mesh>
       {/* The cross, standing proud of the front face. */}
       <group position={[cross.x, cross.y, 52]}>
-        <RoundedBox args={[42 * K, 160 * K, 22]} radius={6} smoothness={4}>
+        <RoundedBox args={[36 * K, 131 * K, 22]} radius={10} smoothness={4}>
           <meshStandardMaterial color="#ffffff" roughness={0.25} />
         </RoundedBox>
-        <RoundedBox args={[160 * K, 44 * K, 22]} radius={6} smoothness={4}>
+        <RoundedBox args={[131 * K, 36 * K, 22]} radius={10} smoothness={4}>
           <meshStandardMaterial color="#ffffff" roughness={0.25} />
         </RoundedBox>
       </group>
       <mesh geometry={swoosh}>
-        <meshPhysicalMaterial color={TEAL} roughness={0.22} clearcoat={1} emissive={BRAND_LIGHT} emissiveIntensity={0.12} />
+        <meshPhysicalMaterial color={LOGO_TEAL} roughness={0.22} clearcoat={1} emissive={BRAND_LIGHT} emissiveIntensity={0.12} />
       </mesh>
     </group>
   );

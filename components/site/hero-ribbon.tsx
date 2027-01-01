@@ -1,5 +1,5 @@
 /**
- * The teal swoosh from the AarogyaBuddy logo, enlarged as a hero decoration.
+ * The teal swoosh from the ArogyaBuddy logo, enlarged as a hero decoration.
  * Place inside a `relative overflow-hidden` section.
  */
 export function HeroRibbon({ animated = false, className = '' }: { animated?: boolean; className?: string }) {

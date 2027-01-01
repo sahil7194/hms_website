@@ -8,9 +8,9 @@ import { BlogBrowser, type BrowserItem } from './blog-browser';
 import { NewsletterForm } from './newsletter-form';
 
 export const metadata = pageMetadata(
-  'Clinic management blog: practical guides – AarogyaBuddy',
+  'Clinic management blog: practical guides – ArogyaBuddy',
   '/blog',
-  'Practical guides on clinic operations, patient experience, billing and data safety, plus what’s new in AarogyaBuddy.',
+  'Practical guides on clinic operations, patient experience, billing and data safety, plus what’s new in ArogyaBuddy.',
 );
 
 const CROSS = 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z';
@@ -82,12 +82,12 @@ export default function BlogPage() {
           </svg>
         </div>
         <div className="relative mx-auto flex max-w-[1200px] flex-col gap-4 px-5 pt-10 pb-9 md:gap-5 md:px-6 md:pt-[72px] md:pb-14">
-          <p className="eyebrow mb-0!">AarogyaBuddy blog</p>
+          <p className="eyebrow mb-0!">ArogyaBuddy blog</p>
           <h1 className="max-w-[780px] font-display text-[36px] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-navy md:text-[56px]">
             Practical ideas for <span className="text-primary">running a calmer clinic.</span>
           </h1>
           <p className="max-w-[560px] text-base leading-relaxed text-pretty text-muted md:text-lg">
-            Guides on clinic operations, patient experience, billing and data safety, plus what’s new in AarogyaBuddy.
+            Guides on clinic operations, patient experience, billing and data safety, plus what’s new in ArogyaBuddy.
           </p>
         </div>
       </section>

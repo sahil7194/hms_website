@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { TvDisplay } from './tv-display';
 
 export const metadata = pageMetadata(
-  'Clinic queue management software – AarogyaBuddy',
+  'Clinic queue management software – ArogyaBuddy',
   '/clinic-queue-management-software',
   'Run walk-ins and appointments in one live clinic queue: token numbers for each doctor, call next, priority patients and a waiting-room TV display.',
 );
@@ -156,7 +156,7 @@ export default function QueuePage() {
                 <tr>
                   <th scope="col" className="px-6 py-4 font-semibold">Situation</th>
                   <th scope="col" className="px-6 py-4 font-semibold">Paper tokens</th>
-                  <th scope="col" className="px-6 py-4 font-semibold">AarogyaBuddy</th>
+                  <th scope="col" className="px-6 py-4 font-semibold">ArogyaBuddy</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/70 text-slate-600">

@@ -6,7 +6,7 @@ import { CATEGORIES, formatDate, POSTS } from '@/lib/content/blog';
 import { pageMetadata } from '@/lib/metadata';
 import { SIGN_IN_URL, SITE_PAGES } from '@/lib/site';
 
-export const metadata = pageMetadata('Sitemap – AarogyaBuddy', '/site-map', 'Every page and article on the AarogyaBuddy website.');
+export const metadata = pageMetadata('Sitemap – ArogyaBuddy', '/site-map', 'Every page and article on the ArogyaBuddy website.');
 
 export default function SiteMapPage() {
   const pages = SITE_PAGES.filter((p) => p.href !== '/site-map');
@@ -37,7 +37,7 @@ export default function SiteMapPage() {
               <a href={SIGN_IN_URL} className="group flex items-center gap-4 py-4">
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold text-navy group-hover:text-primary">Login</p>
-                  <p className="text-[15px] text-muted">Sign in to the AarogyaBuddy app.</p>
+                  <p className="text-[15px] text-muted">Sign in to the ArogyaBuddy app.</p>
                 </div>
                 <Icon name="chevronRight" size={18} className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
               </a>

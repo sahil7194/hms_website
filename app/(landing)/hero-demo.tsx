@@ -18,12 +18,12 @@ export function HeroDemo() {
   const token = demoToken(tick);
 
   return (
-      <div className="relative pt-6 pb-9" role="img" aria-label="Animated preview of the AarogyaBuddy clinic dashboard: an appointment is booked and the queue moves on">
+      <div className="relative pt-6 pb-9" role="img" aria-label="Animated preview of the ArogyaBuddy clinic dashboard: an appointment is booked and the queue moves on">
         <div data-reveal="2" className="overflow-hidden rounded-[20px] border border-border bg-white shadow-[0_50px_90px_-30px_rgba(23,59,87,0.35),0_14px_28px_-10px_rgba(23,59,87,0.12)]" aria-hidden="true">
           <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3">
             <span className="size-2.5 rounded-full bg-sun"></span><span className="size-2.5 rounded-full bg-mint-on-dark"></span><span className="size-2.5 rounded-full bg-slate-300"></span>
             <span className="ml-3.5 hidden h-[26px] max-w-[300px] flex-1 items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 text-xs text-muted sm:inline-flex">
-              <Icon name="lock" size={12} />app.aarogyabuddy.com/dashboard
+              <Icon name="lock" size={12} />app.arogyabuddy.in/dashboard
             </span>
           </div>
           <div className="flex min-h-[400px]">

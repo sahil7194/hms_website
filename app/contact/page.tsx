@@ -5,9 +5,9 @@ import { CONTACT_EMAIL } from '@/lib/site';
 import { ContactForm } from './contact-form';
 
 export const metadata = pageMetadata(
-  'Book a demo or contact us – AarogyaBuddy',
+  'Book a demo or contact us – ArogyaBuddy',
   '/contact',
-  'Book a free AarogyaBuddy demo built around your clinic’s workflow, or ask a question about plans, setup or your account. Email or send us a message.',
+  'Book a free ArogyaBuddy demo built around your clinic’s workflow, or ask a question about plans, setup or your account. Email or send us a message.',
 );
 
 // The reply time is a placeholder until the business confirms it.

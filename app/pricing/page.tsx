@@ -5,9 +5,9 @@ import { pageMetadata } from '@/lib/metadata';
 import { PricingCalculator } from './pricing-calculator';
 
 export const metadata = pageMetadata(
-  'Clinic software pricing & plans – AarogyaBuddy',
+  'Clinic software pricing & plans – ArogyaBuddy',
   '/pricing',
-  `AarogyaBuddy plans for solo doctors, clinics and hospitals, from ₹${PLANS[0].rate} a month. Work out the monthly price for your team size.`,
+  `ArogyaBuddy plans for solo doctors, clinics and hospitals, from ₹${PLANS[0].rate} a month. Work out the monthly price for your team size.`,
 );
 
 export default function PricingPage() {
